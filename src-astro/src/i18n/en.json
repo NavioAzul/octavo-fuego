@@ -157,6 +157,10 @@
     "ctaQuestion": "Was this article helpful?",
     "whatsappCta": "Send via WhatsApp",
     "relatedPosts": "Related articles",
+    "localeFallbackTitle": "Article not available in your language",
+    "localeFallbackDesc": "This article is not yet available in your language. We're working on translating all our content so you can enjoy it soon.",
+    "backToBlog": "Back to Blog",
+    "emptyState": "No posts available in this language.",
     "category": {
       "ancestral": "Ancestral",
       "cultura": "Culture",

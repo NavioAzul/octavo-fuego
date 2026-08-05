@@ -3,396 +3,48 @@ import Layout from '@/layouts/Layout.astro';
 import { Badge } from '@/components/ui/badge';
 import PersonJsonLd from '@/components/seo/PersonJsonLd.astro';
 import { useTranslations, type Locale } from '@/i18n';
+import { getCollection, getEntry, render } from 'astro:content';
+
 export async function getStaticPaths() {
-  const slugs = ['guia-rape-principiantes', 'historia-sananga', 'ceremonia-rape-amazonia', 'beneficios-spiritus', 'ceremonia-rape', 'guia-principiantes', 'guia-completa-rape'];
+  const allEntries = await getCollection('blog');
+  const slugs = [...new Set(allEntries.map(e => e.id.split('/')[0]))];
   const locales = ['es', 'en', 'pt'] as const;
+
   return slugs.flatMap((slug) =>
-    locales.map((locale) => ({
-      params: { locale, slug },
-    }))
+    locales.map((locale) => {
+      const entry = allEntries.find(e => e.id === `${slug}/${locale}`);
+      return {
+        params: { locale, slug },
+        props: { localeFallback: !entry },
+      };
+    })
   );
 }
 
+const { localeFallback = false } = Astro.props;
 const locale_ = (Astro.currentLocale || 'es') as Locale;
 const t = useTranslations(locale_);
 const baseUrl = locale_ === 'es' ? '' : `/${locale_}`;
-
 const { slug } = Astro.params;
 
-type LocaleString = string | Record<Locale, string>;
+// Get current entry (undefined for locale fallback)
+const entry = !localeFallback && slug
+  ? await getEntry('blog', `${slug}/${locale_}`)
+  : undefined;
 
-interface BlogPost {
-  title: LocaleString;
-  slug: string;
-  excerpt: LocaleString;
-  content: LocaleString;
-  publishedAt: string;
-  author: string;
-  coverImage: string;
-  category: string;
-  relatedPosts: string[];
+// Render content if entry exists
+let Content: any = undefined;
+if (entry) {
+  const renderResult = await render(entry);
+  Content = renderResult.Content;
 }
 
-const contentByLocale: Record<string, Record<Locale, string>> = {
-  'guia-completa-rape': {
-    es: `
-El Rapé do Acre es una medicina ancestral amazónica preparada con hojas de tabaco silvestre (*Nicotiana rustica*) y cenizas de árboles sagrados. Más de 40 pueblos indígenas del Acre lo utilizan para limpieza energética, claridad mental y conexión espiritual.
+// Fetch all entries for related posts resolution
+const allEntries = await getCollection('blog');
 
-## ¿Qué hace único al Rapé do Acre?
-
-1. **Nicotiana rustica**: 6-18% de nicotina vs 0.5-3% del tabaco comercial
-2. **Cenizas vegetales**: Tsunú, Pariká, Cumarú aportan propiedades únicas
-3. **Fermentación artesanal**: 3-12 meses de proceso
-4. **Diversidad de pueblos**: Huni Kui, Yawanawá, Nukini, Katukina
-
-**Dato**: Acre produce ~70% del Rapé ceremonial de Brasil, 3-5 toneladas anuales (Fuente: Comisión Estatal de Productos Forestales 2022).
-
-## Las 5 variedades tradicionales
-
-- **Tsunú**: Ceniza del árbol más fuerte. Muy alta intensidad. Reset energético.
-- **Pixurí**: Hojas con eucaliptol natural. Suave. Respiratorio.
-- **Pariká**: Ceniza de Pariká + tabaco de cuerda. Ceremonial puro. Tradición Kaxinawá.
-- **Cumarú de Cheiro**: Ceniza de Cumarú + imburana. Protección. Cumarina natural.
-- **Vena de Pajé**: Tres tabacos + liana Vena de Pajé. Meditación y pineal.
-
-## Preparación artesanal
-
-Cultivo → fermentación (3-12 meses) → quema de árboles → molienda en morteros → tamizado. Sin aditivos ni conservantes.
-
-## Investigación científica
-
-La UFAC mantiene un programa de documentación desde 2005 (120+ publicaciones). Un estudio de 2021 en Revista Brasileira de Farmacognosia halló que 92% de Rapé do Acre auténtico no tenía contaminantes.
-
-## Contraindicaciones
-
-Absolutas: embarazo, enfermedades cardíacas, epilepsia, alergia, menores 18 años. Relativas: diabetes, ansiedad severa, IMAO. Precauciones: no mezclar, no conducir, hidratarse.
-    `.trim(),
-    en: `
-Rapé do Acre is an ancestral Amazonian medicine prepared with wild tobacco leaves (*Nicotiana rustica*) and sacred tree ashes. Over 40 indigenous peoples of Acre use it for energetic cleansing, mental clarity, and spiritual connection.
-
-## What Makes Rapé do Acre Unique?
-
-1. **Nicotiana rustica**: 6-18% nicotine vs 0.5-3% in commercial tobacco
-2. **Plant ashes**: Tsunú, Pariká, Cumarú add unique properties
-3. **Artisanal fermentation**: 3-12 month process
-4. **Indigenous diversity**: Huni Kui, Yawanawá, Nukini, Katukina
-
-**Fact**: Acre produces ~70% of Brazil's ceremonial Rapé, 3-5 metric tons annually (Source: Acre State Commission of Non-Timber Forest Products, 2022).
-
-## The 5 Traditional Varieties
-
-- **Tsunú**: Ash from the strongest tree. Very high intensity. Energetic reset.
-- **Pixurí**: Leaves with natural eucalyptol. Soft. Respiratory support.
-- **Pariká**: Pariká ash + rope tobacco. Pure ceremonial. Kaxinawá tradition.
-- **Cumarú de Cheiro**: Cumarú ash + imburana. Protection. Natural coumarin.
-- **Vena de Pajé**: Three tobaccos + Vena de Pajé vine. Meditation and pineal.
-
-## Artisanal Preparation
-
-Cultivation → fermentation (3-12 months) → tree burning → mortar grinding → sifting. No additives or preservatives.
-
-## Scientific Research
-
-UFAC has maintained a documentation program since 2005 (120+ publications). A 2021 study in Revista Brasileira de Farmacognosia found that 92% of authentic Rapé do Acre had no contaminants.
-
-## Contraindications
-
-Absolute: pregnancy, heart conditions, epilepsy, allergies, under 18. Relative: diabetes, severe anxiety, MAOIs. Precautions: do not mix, do not drive, stay hydrated.
-    `.trim(),
-    pt: `
-O Rapé do Acre é uma medicina ancestral amazônica preparada com folhas de tabaco silvestre (*Nicotiana rustica*) e cinzas de árvores sagradas. Mais de 40 povos indígenas do Acre o utilizam para limpeza energética, clareza mental e conexão espiritual.
-
-## O que torna o Rapé do Acre único?
-
-1. **Nicotiana rustica**: 6-18% de nicotina vs 0.5-3% do tabaco comercial
-2. **Cinzas vegetais**: Tsunú, Pariká, Cumarú agregam propriedades únicas
-3. **Fermentação artesanal**: 3-12 meses de processo
-4. **Diversidade de povos**: Huni Kui, Yawanawá, Nukini, Katukina
-
-**Dado**: O Acre produz ~70% do Rapé cerimonial do Brasil, 3-5 toneladas anuais (Fonte: Comissão Estadual de Produtos Florestais Não Madeireiros do Acre, 2022).
-
-## As 5 variedades tradicionais
-
-- **Tsunú**: Cinza da árvore mais forte. Altíssima intensidade. Reset energético.
-- **Pixurí**: Folhas com eucaliptol natural. Suave. Respiratório.
-- **Pariká**: Cinza de Pariká + tabaco de corda. Cerimonial puro. Tradição Kaxinawá.
-- **Cumarú de Cheiro**: Cinza de Cumarú + imburana. Proteção. Cumarina natural.
-- **Vena de Pajé**: Três tabacos + cipó Vena de Pajé. Meditação e pineal.
-
-## Preparação artesanal
-
-Cultivo → fermentação (3-12 meses) → queima de árvores → moagem em pilões → peneiração. Sem aditivos ou conservantes.
-
-## Pesquisa científica
-
-A UFAC mantém um programa de documentação desde 2005 (120+ publicações). Um estudo de 2021 na Revista Brasileira de Farmacognosia constatou que 92% do Rapé do Acre autêntico não continha contaminantes.
-
-## Contraindicações
-
-Absolutas: gravidez, doenças cardíacas, epilepsia, alergia, menores de 18 anos. Relativas: diabetes, ansiedade severa, IMAO. Precauções: não misturar, não dirigir, hidratar-se.
-    `.trim(),
-  },
-};
-
-const posts: Record<string, BlogPost> = {
-  'guia-rape-principiantes': {
-    title: 'Guía Completa del Rapé para Principiantes',
-    slug: 'guia-rape-principiantes',
-    excerpt: 'Descubre los fundamentos del Rapé, su uso ceremonial y cómo incorporar esta medicina ancestral en tu práctica espiritual de manera respetuosa.',
-    content: `
-El **Rapé** es una medicina ancestral amazónica utilizada durante milenios por las comunidades indígenas de la Amazonia. Preparado a partir de hojas de tabaco mezcladas con otras plantas, este polvo fino se administra por vía nasal durante ceremonias espirituales.
-
-## Orígenes del Rapé
-
-El uso del Rapé se remonta a miles de años, practicado por diversas tribus amazónicas especialmente en la región del Acre, Brasil. Cada comunidad tiene sus propias recetas transmitidas de generación en generación.
-
-## ¿Cómo se usa?
-
-El Rapé se aplica típicamente con un **Kuripe**, un tubo ceremonial que permite administrar la medicina de forma controlada. El usuario sopla una punta mientras la otra se dirige a la fosa nasal.
-
-## Beneficios tradicionales
-
-- **Limpieza energética**: Elimina energías negativas
-- **Claridad mental**: Promueve la concentración
-- **Conexión ancestral**: Facilita la comunicación con guías espirituales
-- **Purificación física**: Limpia las vías respiratorias
-
-## Precauciones
-
-Es fundamental respetar las dosis tradicionales y nunca usar Rapé sin la guía de alguien experimentado. El Rapé es una medicina poderosa que debe tratarse con respeto.
-    `.trim(),
-    publishedAt: '2026-03-15',
-    author: 'Josué Calderón',
-    coverImage: 'https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=1200&h=600&fit=crop',
-    category: 'ancestral',
-    relatedPosts: ['historia-sananga', 'ceremonia-rape-amazonia'],
-  },
-  'historia-sananga': {
-    title: 'La Historia milenaria de la Sananga',
-    slug: 'historia-sananga',
-    excerpt: 'Conoce el origen de las gotas Sananga, su preparación tradicional por las tribus amazónicas y sus beneficios para la visión física y espiritual.',
-    content: `
-La **Sananga** es una medicina líquida utilizada por los pueblos indígenas amazónicos, particularmente los **Katahiri** y **Apiaka**. Se prepara con la raíz de la planta *Tabernaemontana undulata*.
-
-## Tradición milenaria
-
-Estas gotas oftálmicas han sido parte de rituales de sanación durante siglos. Los chamanes las utilizan para limpiar la "vista interna" antes de ceremonias de Ayahuasca.
-
-## Preparación tradicional
-
-La preparación involucra la extracción del látex de la raíz, mezclado con agua de río y dejado fermentar brevemente. El proceso requiere conocimiento profundo de las plantas y sus ciclos.
-
-## Beneficios reportados
-
-- Mejora de la agudeza visual
-- Limpieza de blocajes emocionales
-- Aumento de la percepción energética
-- Preparación para ceremonias
-
-## Uso ceremonial
-
-Durante las ceremonias, se aplican 2-3 gotas en cada ojo. La experiencia inicial puede ser intensa, con sensación de ardor, pero rápidamente da paso a una claridad visual notable.
-    `.trim(),
-    publishedAt: '2026-03-10',
-    author: 'Josué Calderón',
-    coverImage: 'https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=1200&h=600&fit=crop',
-    category: 'cultura',
-    relatedPosts: ['guia-rape-principiantes', 'beneficios-spiritus'],
-  },
-  'ceremonia-rape-amazonia': {
-    title: 'Cómo preparar una Ceremonia de Rapé',
-    slug: 'ceremonia-rape-amazonia',
-    excerpt: 'Pasos fundamentales para organizar una ceremonia de Rapé con respeto, intención y siguiendo las tradiciones amazónicas.',
-    content: `
-Preparar una ceremonia de Rapé requiere no solo los implementos físicos, sino también una intención clara y un espacio energeticamente preparado.
-
-## El espacio ceremonial
-
-El área debe estar limpia, preferiblemente en contacto con la naturaleza. Tradicionalmente se usa un círculo con brasas de humo de palo santo o copal para purificar el espacio.
-
-## Los implementos necesarios
-
-- **Kuripe**: El tubo para administrar el Rapé
-- **Rapé**: La medicina misma
-- **Palo Santo o Copal**: Para sahumar
-- **Agua**: Para limpiar energías después
-
-## La intención
-
-Antes de cualquier cosa, establece tu intención. El Rapé amplifica tus intenciones, por lo que la claridad interna es esencial.
-
-## Durante la ceremonia
-
-1. Purifica el espacio con humo
-2. Establece tu intención
-3. El facilitador administra el Rapé con el Kuripe
-4. Respira profundamente y permite que la medicina haga su trabajo
-5. Medita o permanece en silencio
-    `.trim(),
-    publishedAt: '2026-03-05',
-    author: 'Josué Calderón',
-    coverImage: 'https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=1200&h=600&fit=crop',
-    category: 'ancestral',
-    relatedPosts: ['guia-rape-principiantes', 'beneficios-spiritus'],
-  },
-  'beneficios-spiritus': {
-    title: 'Beneficios Espirituales del Rapé',
-    slug: 'beneficios-spiritus',
-    excerpt: 'Explora cómo el Rapé puede ayudarte a limpiar energías negativas, mejorar tu meditación y conectar con tus ancestros.',
-    content: `
-El Rapé no es solo una medicina física; es una herramienta poderosa para la transformación espiritual. Conoce cómo puede apoyar tu camino interior.
-
-## Limpieza energética
-
-El Rapé tiene la propiedad de remover energías densas acumuladas en el cuerpo. Quienes la han experimentado reportan sentirse más ligeros y con mayor claridad después de la sesión.
-
-## Profundización de la meditación
-
-La claridad mental que proporciona el Rapé es excepcional. Quienes meditan la utilizan para profundizar su práctica y acceder a estados superiores de conciencia.
-
-## Conexión ancestral
-
-Para quienes trabajan con tradiciones amazónicas, el Rapé facilita la conexión con los guías ancestrales y la sabiduría de los mayores.
-
-## Integración con otras prácticas
-
-El Rapé puede complementar:
-- Meditación profunda
-- Trabajo chamánico
-- Sanación energética
-- Ritual de paso
-
-## Respeto y responsabilidad
-
-Cualquier uso del Rapé debe realizarse con respeto y responsabilidad. Esta medicina no es un juguete sino un aliado poderoso que exige respeto.
-    `.trim(),
-    publishedAt: '2026-02-28',
-    author: 'Josué Calderón',
-    coverImage: 'https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=1200&h=600&fit=crop',
-    category: 'salud',
-    relatedPosts: ['guia-rape-principiantes', 'ceremonia-rape-amazonia'],
-  },
-  'ceremonia-rape': {
-    title: 'Cómo es una Ceremonia de Rapé: Guía de Ritual Amazónico',
-    slug: 'ceremonia-rape',
-    excerpt: 'Descubre paso a paso cómo se realiza una ceremonia de Rapé do Acre: preparación del espacio, uso del kuripe, protocolos tradicionales Yawanawá, integración posterior.',
-    content: `
-La ceremonia de Rapé es un ritual de medicina ancestral amazónica donde un facilitador administra Rapé a través de las fosas nasales usando un aplicador ceremonial llamado kuripe o tepi. La ceremonia involucra preparación energética, establecimiento de intención y un período de integración.
-
-## ¿Cómo se prepara el espacio?
-
-El área debe estar limpia física y energéticamente. Se purifica con humo de palo santo o copal. Los participantes se sientan en círculo mirando al centro, con un altar que contiene el kuripe, la medicina, una pluma y agua.
-
-**Dato**: Los Yawanawá realizan ceremonias al amanecer y atardecer, considerados portales energéticos por más de 500 años.
-
-## Los implementos necesarios
-
-- **Kuripe**: Aplicador personal de 8-15 cm
-- **Tepi**: Aplicador para otro de 40-60 cm
-- **Plato de Rapé**: Para contener la medicina
-- **Pluma**: Para dispersar y bendecir
-
-## Protocolo paso a paso
-
-1. Purificación inicial con humo de palo santo
-2. Establecimiento de intención por cada participante
-3. Soplido ceremonial: lado derecho primero, luego izquierdo
-4. Tiempo de integración en silencio (15-30 min)
-5. Cierre: sellado de energía y agua
-
-## ¿Cuánto dura?
-
-Una ceremonia grupal dura 1-3 horas. Los efectos inmediatos duran 15-45 minutos. La claridad persiste horas o días.
-
-**Recomendado para principiantes**: El Rapé Pixurí tiene el perfil más suave para primeras experiencias ceremoniales.
-
-## Contraindicaciones
-
-No es para ti si buscas experiencia recreativa, tienes problemas respiratorios severos, estás embarazada, o has consumido alcohol en 24 horas previas.
-    `.trim(),
-    publishedAt: '2026-07-13',
-    author: 'Josué Calderón',
-    coverImage: 'https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=1200&h=600&fit=crop',
-    category: 'ancestral',
-    relatedPosts: ['guia-principiantes', 'beneficios-spiritus'],
-  },
-  'guia-principiantes': {
-    title: 'Guía para Principiantes: Cómo Empezar con el Rapé do Acre',
-    slug: 'guia-principiantes',
-    excerpt: 'Todo lo que necesitas saber para iniciarte: qué es el Rapé, cómo elegir tu primera variedad, cómo usar el kuripe, dosis recomendadas y protocolos de seguridad.',
-    content: `
-El Rapé do Acre se produce exclusivamente en el estado de Acre, Amazonía brasileña. Se caracteriza por tabaco silvestre (*Nicotiana rustica*) con 6-18% de nicotina, cenizas de árboles sagrados y preparación artesanal con fermentación de 3-12 meses.
-
-## ¿Cómo elegir tu primer Rapé?
-
-- **Pixurí**: Suave, aroma mentolado — ideal para empezar
-- **Tsunú**: Muy alta intensidad — solo para avanzados
-- **Pariká**: Ceremonial puro, alta intensidad
-- **Cumarú**: Medio, protección energética
-- **Vena de Pajé**: Medio, meditación profunda
-
-## ¿Cómo usar el kuripe?
-
-1. Coloca 30-50 mg de Rapé en la abertura ancha
-2. Punta angosta en la fosa nasal, cabeza ligeramente atrás
-3. Sopla firme pero suave (no inhales)
-4. Respira por la boca 1-2 minutos
-5. Alterna lados: derecho (yang) primero
-
-## Dosis para empezar
-
-- Inicial: 20-30 mg (punta de palillo)
-- Estándar: 50-100 mg (grano de arroz)
-- Ceremonial: 100-150 mg
-- Frecuencia: 1-2 aplicaciones por sesión, 2-3 veces/semana máximo
-
-## Precauciones
-
-No usar si: embarazo, lactancia, enfermedades cardíacas, epilepsia, alergia a nicotina, menores de 18 años. No mezclar con alcohol u otras sustancias. No conducir después.
-
-**Compra responsable**: Verifica empaque al vacío, origen comunitario comprobable (Acre, Brasil), ingredientes sin aditivos.
-    `.trim(),
-    publishedAt: '2026-07-13',
-    author: 'Josué Calderón',
-    coverImage: 'https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=1200&h=600&fit=crop',
-    category: 'ancestral',
-    relatedPosts: ['ceremonia-rape', 'guia-completa-rape'],
-  },
-  'guia-completa-rape': {
-    title: {
-      es: 'Guía Completa del Rapé do Acre: Origen, Variedades y Uso Ceremonial',
-      en: 'Complete Guide to Rapé do Acre: Origin, Varieties and Ceremonial Use',
-      pt: 'Guia Completa do Rapé do Acre: Origem, Variedades e Uso Cerimonial',
-    },
-    slug: 'guia-completa-rape',
-    excerpt: {
-      es: 'La guía más completa sobre Rapé do Acre: las 5 variedades tradicionales, preparación artesanal, propiedades medicinales, protocolos ceremoniales y guía de compra responsable.',
-      en: 'The most complete guide to Rapé do Acre: 5 traditional varieties, artisanal preparation, medicinal properties, ceremonial protocols, and responsible buying guide.',
-      pt: 'O guia mais completo sobre Rapé do Acre: as 5 variedades tradicionais, preparação artesanal, propriedades medicinais, protocolos cerimoniais e guia de compra responsável.',
-    },
-    content: contentByLocale,
-    publishedAt: '2026-07-13',
-    author: 'Josué Calderón',
-    coverImage: 'https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=1200&h=600&fit=crop',
-    category: 'ancestral',
-    relatedPosts: ['guia-principiantes', 'ceremonia-rape', 'beneficios-spiritus'],
-  },
-};
-
-const post = posts[slug || ''];
-
-if (!post) {
-  return Astro.redirect('/404');
-}
-
-function getLocaleValue(val: string | Record<Locale, string>): string {
-  if (typeof val === 'string') return val;
-  return val[locale_] || val.es || '';
-}
-
-function formatDate(dateStr: string) {
+function formatDate(date: Date) {
   const localeMap: Record<string, string> = { es: 'es-CO', en: 'en-US', pt: 'pt-BR' };
-  return new Date(dateStr).toLocaleDateString(localeMap[locale_] || 'es-CO', {
+  return date.toLocaleDateString(localeMap[locale_] || 'es-CO', {
     year: 'numeric',
     month: 'long',
     day: 'numeric'
@@ -408,173 +60,233 @@ function getCategoryLabel(category: string) {
   return labels[category] || category;
 }
 
-function renderMarkdown(content: string): string {
-  return content
-    .replace(/^## (.+)$/gm, '<h2 class="font-display text-2xl font-bold mt-8 mb-4">$1</h2>')
-    .replace(/^### (.+)$/gm, '<h3 class="font-display text-xl font-bold mt-6 mb-3">$1</h3>')
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\n\n/g, '</p><p class="text-ceniza leading-relaxed mb-4">')
-    .replace(/\n- /g, '\n• ');
-}
+// Resolve related posts in current locale only
+const relatedPosts = entry?.data.relatedPosts
+  ?.map((relatedSlug: string) => {
+    return allEntries.find(e => e.id === `${relatedSlug}/${locale_}`);
+  })
+  .filter(Boolean) ?? [];
 ---
 
-<Layout title={getLocaleValue(post.title)} description={getLocaleValue(post.excerpt)} locale={locale_}>
-  <script type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    '@id': `https://octavofuego.com${Astro.url.pathname}#article`,
-    'mainEntityOfPage': `https://octavofuego.com${Astro.url.pathname}`,
-    'headline': getLocaleValue(post.title),
-    'description': getLocaleValue(post.excerpt),
-    'image': post.coverImage,
-    'datePublished': `${post.publishedAt}T00:00:00-05:00`,
-    'dateModified': `${post.publishedAt}T00:00:00-05:00`,
-    'articleSection': post.category,
-    'author': [
-      {
-        '@type': 'Person',
-        '@id': 'https://octavofuego.com/#person',
-      },
-      {
-        '@type': 'Person',
-        '@id': 'https://octavofuego.com/#person-edison',
-      },
-    ],
-    'publisher': {
-      '@type': 'Organization',
-      '@id': 'https://octavofuego.com/#organization',
-      'name': 'Octavo Fuego',
-      'url': 'https://octavofuego.com'
-    }
-  })} />
-  <PersonJsonLd
-    name={post.author}
-    jobTitle="Cofundador & Growth Developer"
-    url="https://www.linkedin.com/in/calderon-josue-qa-ia-automation/"
-    sameAs={[
-      'https://www.linkedin.com/in/calderon-josue-qa-ia-automation/',
-      'https://www.instagram.com/octavofuego',
-      'https://www.youtube.com/@octavofuego',
-    ]}
-  />
-  <script type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': 'https://octavofuego.com/#person-edison',
-    name: 'Edison Ramírez',
-    jobTitle: 'Cofundador & Maestro Rapé Maker',
-    affiliation: {
-      '@type': 'Organization',
-      '@id': 'https://octavofuego.com/#organization',
-    },
-  })} />
+<Layout
+  title={entry?.data.title ?? t.blog.localeFallbackTitle}
+  description={entry?.data.excerpt ?? t.blog.localeFallbackDesc}
+  locale={locale_}
+>
+  {
+    entry && (
+      <>
+        <script type="application/ld+json" set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          '@id': `https://octavofuego.com${Astro.url.pathname}#article`,
+          'mainEntityOfPage': `https://octavofuego.com${Astro.url.pathname}`,
+          'headline': entry.data.title,
+          'description': entry.data.excerpt,
+          'image': entry.data.coverImage,
+          'datePublished': `${entry.data.publishedAt.toISOString().split('T')[0]}T00:00:00-05:00`,
+          'dateModified': `${entry.data.publishedAt.toISOString().split('T')[0]}T00:00:00-05:00`,
+          'articleSection': entry.data.category,
+          'author': [
+            { '@type': 'Person', '@id': 'https://octavofuego.com/#person' },
+            { '@type': 'Person', '@id': 'https://octavofuego.com/#person-edison' },
+          ],
+          'publisher': {
+            '@type': 'Organization',
+            '@id': 'https://octavofuego.com/#organization',
+            'name': 'Octavo Fuego',
+            'url': 'https://octavofuego.com'
+          }
+        })} />
+        <PersonJsonLd
+          name={entry.data.author}
+          jobTitle="Cofundador & Growth Developer"
+          url="https://www.linkedin.com/in/calderon-josue-qa-ia-automation/"
+          sameAs={[
+            'https://www.linkedin.com/in/calderon-josue-qa-ia-automation/',
+            'https://www.instagram.com/octavofuego',
+            'https://www.youtube.com/@octavofuego',
+          ]}
+        />
+        <script type="application/ld+json" set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          '@id': 'https://octavofuego.com/#person-edison',
+          name: 'Edison Ramírez',
+          jobTitle: 'Cofundador & Maestro Rapé Maker',
+          affiliation: {
+            '@type': 'Organization',
+            '@id': 'https://octavofuego.com/#organization',
+          },
+        })} />
+      </>
+    )
+  }
   <article>
-    <!-- Hero Image -->
-    <div class="relative h-[40vh] md:h-[50vh] overflow-hidden">
-      <img 
-        src={post.coverImage} 
-        alt={post.title}
-        class="w-full h-full object-cover"
-        loading="eager"
-        decoding="async"
-      />
-      <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-transparent"></div>
-      <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
-        <div class="max-w-4xl mx-auto">
-          <Badge variant="secondary" className="mb-4">
-            {getCategoryLabel(post.category)}
-          </Badge>
-          <h1 class="font-display heading-lg font-bold mb-4">
-            {post.title}
-          </h1>
-          <div class="flex items-center gap-4 text-ceniza text-sm">
-            <span>{post.author}</span>
-            <span>·</span>
-            <time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+    {
+      entry ? (
+        <>
+          <!-- Hero Image -->
+          <div class="relative h-[40vh] md:h-[50vh] overflow-hidden">
+            <img
+              src={entry.data.coverImage}
+              alt={entry.data.title}
+              class="w-full h-full object-cover"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+              <div class="max-w-4xl mx-auto">
+                <Badge variant="secondary" className="mb-4">
+                  {getCategoryLabel(entry.data.category)}
+                </Badge>
+                <h1 class="font-display heading-lg font-bold mb-4">
+                  {entry.data.title}
+                </h1>
+                <div class="flex items-center gap-4 text-ceniza text-sm">
+                  <span>{entry.data.author}</span>
+                  <span>·</span>
+                  <time datetime={entry.data.publishedAt.toISOString().split('T')[0]}>
+                    {formatDate(entry.data.publishedAt)}
+                  </time>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="max-w-4xl mx-auto px-6 md:px-12 py-12">
+            <!-- Breadcrumb -->
+            <nav class="mb-8 text-sm">
+              <ol class="flex items-center gap-2 text-ceniza">
+                <li><a href={`${baseUrl || '/'}`} class="hover:text-[var(--color-action-primary)] transition-colors">{t.blog.breadcrumbHome}</a></li>
+                <li>/</li>
+                <li><a href={`${baseUrl}/blog`} class="hover:text-[var(--color-action-primary)] transition-colors">Blog</a></li>
+                <li>/</li>
+                <li class="text-[var(--near-black)]">{entry.data.title}</li>
+              </ol>
+            </nav>
+
+            <!-- Excerpt -->
+            <p class="text-xl text-ceniza leading-relaxed mb-8 border-l-2 border-tabaco pl-6">
+              {entry.data.excerpt}
+            </p>
+
+            <!-- Article Content -->
+            <div class="prose max-w-none">
+              {Content && <Content />}
+            </div>
+
+            <!-- Share / CTA -->
+            <div class="mt-12 pt-8 border-t border-gray-200">
+              <p class="text-ceniza mb-4">{t.blog.ctaQuestion}</p>
+              <a
+                href="https://wa.me/573172137932?text=Hola,%20me%20interesa%20saber%20más%20sobre%20sus%20productos"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-[#25D366] text-white font-medium hover:bg-[#25D366]/90 transition-colors"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                {t.blog.whatsappCta}
+              </a>
+            </div>
+          </div>
+
+          <!-- Related Posts -->
+          {
+            relatedPosts.length > 0 && (
+              <section class="bg-papel/50 py-12">
+                <div class="max-w-7xl mx-auto px-6 md:px-12">
+                  <h2 class="font-display text-2xl font-bold mb-8">{t.blog.relatedPosts}</h2>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {relatedPosts.map((related: any) => (
+                      <a href={`${baseUrl}/blog/${related.id.split('/')[0]}`} class="group">
+                        <article class="flex gap-4">
+                          <div class="w-24 h-24 flex-shrink-0 overflow-hidden">
+                            <img
+                              src={related.data.coverImage}
+                              alt={related.data.title}
+                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                          <div>
+                            <h3 class="font-display text-lg font-bold group-hover:text-[var(--color-action-primary)] transition-colors">
+                              {related.data.title}
+                            </h3>
+                            <p class="text-ceniza text-sm line-clamp-2 mt-1">
+                              {related.data.excerpt}
+                            </p>
+                          </div>
+                        </article>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            )
+          }
+        </>
+      ) : (
+        <!-- Locale Fallback Notice -->
+        <div class="max-w-4xl mx-auto px-6 md:px-12 py-24 text-center">
+          <div class="bg-papel/50 border border-gray-200 p-12">
+            <h1 class="font-display text-2xl font-bold mb-4">
+              {t.blog.localeFallbackTitle}
+            </h1>
+            <p class="text-ceniza text-lg max-w-2xl mx-auto">
+              {t.blog.localeFallbackDesc}
+            </p>
+            <a
+              href={`${baseUrl}/blog`}
+              class="inline-flex items-center gap-2 mt-8 px-6 py-3 bg-[var(--color-action-primary)] text-white font-medium hover:opacity-90 transition-opacity"
+            >
+              {t.blog.backToBlog}
+            </a>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- Content -->
-    <div class="max-w-4xl mx-auto px-6 md:px-12 py-12">
-      <!-- Breadcrumb -->
-      <nav class="mb-8 text-sm">
-        <ol class="flex items-center gap-2 text-ceniza">
-          <li><a href={`${baseUrl || '/'}`} class="hover:text-[var(--color-action-primary)] transition-colors">{t.blog.breadcrumbHome}</a></li>
-          <li>/</li>
-          <li><a href={`${baseUrl}/blog`} class="hover:text-[var(--color-action-primary)] transition-colors">Blog</a></li>
-          <li>/</li>
-          <li class="text-[var(--near-black)]">{post.title}</li>
-        </ol>
-      </nav>
-
-      <!-- Excerpt -->
-      <p class="text-xl text-ceniza leading-relaxed mb-8 border-l-2 border-tabaco pl-6">
-        {post.excerpt}
-      </p>
-
-      <!-- Article Content -->
-      <div class="prose max-w-none" set:html={renderMarkdown(getLocaleValue(post.content))} />
-
-      <!-- Share / CTA -->
-      <div class="mt-12 pt-8 border-t border-gray-200">
-        <p class="text-ceniza mb-4">{t.blog.ctaQuestion}</p>
-        <a 
-          href="https://wa.me/573172137932?text=Hola,%20me%20interesa%20saber%20más%20sobre%20sus%20productos"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-[#25D366] text-white font-medium hover:bg-[#25D366]/90 transition-colors"
-        >
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          {t.blog.whatsappCta}
-        </a>
-      </div>
-    </div>
-
-    <!-- Related Posts -->
-    {post.relatedPosts && post.relatedPosts.length > 0 && (
-      <section class="bg-papel/50 py-12">
-        <div class="max-w-7xl mx-auto px-6 md:px-12">
-          <h2 class="font-display text-2xl font-bold mb-8">{t.blog.relatedPosts}</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {post.relatedPosts.map((relatedSlug: string) => {
-              const related = posts[relatedSlug];
-              if (!related) return null;
-              return (
-                <a href={`${baseUrl}/blog/${related.slug}`} class="group">
-                  <article class="flex gap-4">
-                    <div class="w-24 h-24 flex-shrink-0 overflow-hidden">
-                      <img 
-                        src={related.coverImage} 
-                        alt={related.title}
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <div>
-                      <h3 class="font-display text-lg font-bold group-hover:text-[var(--color-action-primary)] transition-colors">
-                        {related.title}
-                      </h3>
-                      <p class="text-ceniza text-sm line-clamp-2 mt-1">
-                        {related.excerpt}
-                      </p>
-                    </div>
-                  </article>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-    )}
+      )
+    }
   </article>
 </Layout>
 
 <style>
+  .prose h2 {
+    font-family: var(--font-display, 'Playfair Display', serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: var(--near-black, #222222);
+  }
+  .prose h3 {
+    font-family: var(--font-display, 'Playfair Display', serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--near-black, #222222);
+  }
   .prose p {
-    color: var(--color-ceniza);
+    color: var(--color-ceniza, #7b8084);
     line-height: 1.625;
     margin-bottom: 1rem;
+  }
+  .prose ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .prose li {
+    color: var(--color-ceniza, #7b8084);
+    line-height: 1.625;
+    margin-bottom: 0.5rem;
+  }
+  .prose strong {
+    font-weight: 700;
+  }
+  .prose em {
+    font-style: italic;
   }
   .line-clamp-2 {
     display: -webkit-box;

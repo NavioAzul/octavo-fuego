@@ -2,7 +2,9 @@ import { config, collection, fields } from '@keystatic/core';
 
 export default config({
   storage: {
-    kind: 'local',
+    // NOTE: 'local' storage disabled after CC migration — blog content now lives in
+    // src/content/blog/{slug}/{locale}.md via Astro Content Collections glob loader.
+    // kind: 'local',
   },
   collections: {
     blog: collection({
