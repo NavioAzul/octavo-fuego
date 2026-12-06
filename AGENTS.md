@@ -2,10 +2,10 @@
 
 ## Project Identity
 - **Repository**: Octavo Fuego — Rapé do Acre
-- **Repo URL**: `https://github.com/octavofuegostore/octavo-fuego`
+- **Repo URL**: `https://github.com/NavioAzul/octavo-fuego`
 - **Active directory**: `/Users/calderonjosue_/clientes/activos/octavo-fuego/`
 - **Git Author**: Josue Calderon - Navio Azul `<luisjosue1205@gmail.com>`
-- **Deploy**: Vercel (pendiente)
+- **Deploy**: Vercel — team `navio-azul`, project `octavo-fuego`, Root Directory `src-astro`
 
 ## Stack
 - **Framework**: Astro 6.1.3 (SSG + View Transitions)
@@ -237,7 +237,7 @@ playwright       # e2e
   2. Push a `origin/develop` SIEMPRE
   3. **Merge a `main` SOLO cuando el usuario autorice explícitamente**
   4. Nunca mergear a `main` sin autorización, sin importar la urgencia
-- Remote: `origin` → `https://github.com/octavofuegostore/octavo-fuego`
+- Remote: `origin` → `https://github.com/NavioAzul/octavo-fuego`
 - Author: Josue Calderon - Navio Azul `<luisjosue1205@gmail.com>`
 
 ## Architecture Principles (ADR v2 — Jul 2026)
