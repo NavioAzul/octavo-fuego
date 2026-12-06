@@ -270,6 +270,29 @@
   - Pasos para arreglarlo igual: `supabase login` → `supabase link --project-ref knxykgrifhaawrdoszzx` → `supabase db pull` para traer el esquema y todas las policies reales antes de escribir la migración.
   - Impacto actual: **ninguno**. Storefront en mock, admin en service_role.
 
+### 🔴 Admin login — NO funciona con las credenciales documentadas
+
+- [ ] **`admin@octavofuego.com` / `octavo2026` → "Credenciales inválidas"** en el proyecto nuevo (Dic 6, 2026)
+- Son **tres causas posibles** y producen el mismo mensaje porque `authenticateUser()` hace `catch { return null }`:
+  1. El cliente Supabase es un *dummy* → `import.meta.env.SUPABASE_SERVICE_ROLE_KEY` no llegó al build → lanza → se traga → `null`
+  2. El email no existe en `usuarios`, o `activo = false`
+  3. El hash no es `pbkdf2:`
+- **La causa más probable es la 3**: `verifyPassword()` solo acepta prefijo `pbkdf2:` y devuelve `false` para cualquier otro formato (bcrypt `$2a$`, SHA-256 legacy). Si la tabla tiene hashes viejos, **nadie entra** aunque la contraseña sea correcta. Ver `src-astro/src/lib/auth.ts:186-197`.
+- **Pregunta abierta y crítica**: `knxykgrifhaawrdoszzx` salió del `.env` de **dev**. Nunca se confirmó que sea la misma base que usaba producción — el ref real era `type: sensitive` y es irrecuperable.
+- **Test pendiente**: entrar a `https://octavo-fuego.vercel.app/admin/login` (alias viejo, todavía responde 200, corre con las env vars originales).
+  - Si entra → la base buena es **otra**; `knxykgrifhaawrdoszzx` no es la de producción
+  - Si no entra → las credenciales cambiaron o los usuarios se perdieron
+- **Diagnóstico en Supabase** → SQL Editor:
+  ```sql
+  select email, nombre, role, activo,
+         left(password_hash, 10) as hash_prefix,
+         length(password_hash)  as hash_len
+  from usuarios order by email;
+  ```
+- Credenciales documentadas en `LOGROS.md`: `admin@octavofuego.com` / `octavo2026` (original) y `edison@octavofuego.com` / `octavo2026` (segundo admin, Sprint v0.9.0)
+- Nota: el fallback de credenciales hardcodeadas (`ADMIN_EMAIL`/`ADMIN_PASSWORD`) **ya no existe** en el código — la única vía es la tabla `usuarios`
+- ⚠️ Rate limit del login: 3 intentos, bloqueo de 30 s
+
 ### 🟡 Seguridad de la org
 
 - [ ] **Remover `octavofuegostore` de la org NavioAzul** — se agregó solo para habilitar el transfer. Hoy tiene permiso `write` sobre `NavioAzul/octavo-fuego` heredado del permiso base de la org. `github.com/orgs/NavioAzul/people` (requiere `admin:org`, el token actual solo tiene `read:org`)
