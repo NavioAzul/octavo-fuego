@@ -273,23 +273,16 @@
 ### 🔴 Admin login — NO funciona con las credenciales documentadas
 
 - [ ] **`admin@octavofuego.com` / `octavo2026` → "Credenciales inválidas"** en el proyecto nuevo (Dic 6, 2026)
-- Son **tres causas posibles** y producen el mismo mensaje porque `authenticateUser()` hace `catch { return null }`:
-  1. El cliente Supabase es un *dummy* → `import.meta.env.SUPABASE_SERVICE_ROLE_KEY` no llegó al build → lanza → se traga → `null`
-  2. El email no existe en `usuarios`, o `activo = false`
-  3. El hash no es `pbkdf2:`
-- **La causa más probable es la 3**: `verifyPassword()` solo acepta prefijo `pbkdf2:` y devuelve `false` para cualquier otro formato (bcrypt `$2a$`, SHA-256 legacy). Si la tabla tiene hashes viejos, **nadie entra** aunque la contraseña sea correcta. Ver `src-astro/src/lib/auth.ts:186-197`.
-- **Pregunta abierta y crítica**: `knxykgrifhaawrdoszzx` salió del `.env` de **dev**. Nunca se confirmó que sea la misma base que usaba producción — el ref real era `type: sensitive` y es irrecuperable.
-- **Test pendiente**: entrar a `https://octavo-fuego.vercel.app/admin/login` (alias viejo, todavía responde 200, corre con las env vars originales).
-  - Si entra → la base buena es **otra**; `knxykgrifhaawrdoszzx` no es la de producción
-  - Si no entra → las credenciales cambiaron o los usuarios se perdieron
-- **Diagnóstico en Supabase** → SQL Editor:
-  ```sql
-  select email, nombre, role, activo,
-         left(password_hash, 10) as hash_prefix,
-         length(password_hash)  as hash_len
-  from usuarios order by email;
+- ✅ **CAUSA CONFIRMADA (Dic 6, 2026)**: la tabla `usuarios` tiene **bcrypt**, y el código solo acepta `pbkdf2:`.
   ```
-- Credenciales documentadas en `LOGROS.md`: `admin@octavofuego.com` / `octavo2026` (original) y `edison@octavofuego.com` / `octavo2026` (segundo admin, Sprint v0.9.0)
+  admin@octavofuego.com   $2a$10$e9F…   60 chars   activo = true
+  edison@octavofuego.com  $2b$10$gFW…   60 chars   activo = true
+  ```
+  Las contraseñas están bien y los usuarios también. `verifyPassword()` devuelve `false` para **cualquier** formato que no empiece con `pbkdf2:` (ver `src-astro/src/lib/auth.ts:186-197`), así que el login falla con la contraseña correcta.
+- **Origen**: la migración a Web Crypto (`641c033`, v0.10.0 — ADR v2) reemplazó bcrypt por PBKDF2 en el código pero **nunca rehasheó las filas existentes**. Desde ese deploy nadie pudo loguearse.
+- **Opciones de arreglo**:
+  - **A (recomendada)** — soportar ambos formatos en `verifyPassword()`: si empieza con `$2a$`/`$2b$`/`$2y$` → `bcryptjs.compare()`; si empieza con `pbkdf2:` → Web Crypto. Requiere agregar `bcryptjs` (pure JS, el runtime es Node). Bonus: rehashear a pbkdf2 en el primer login exitoso, migración progresiva.
+  - **B (sin código)** — rehashear las 2 filas a `pbkdf2:sha256:600000:{salt}:{hash}` con la contraseña documentada `octavo2026`. Asume que nadie cambió la contraseña. Verificable antes con `select crypt('octavo2026', password_hash) = password_hash from usuarios;` (pgcrypto).
 - Nota: el fallback de credenciales hardcodeadas (`ADMIN_EMAIL`/`ADMIN_PASSWORD`) **ya no existe** en el código — la única vía es la tabla `usuarios`
 - ⚠️ Rate limit del login: 3 intentos, bloqueo de 30 s
 
