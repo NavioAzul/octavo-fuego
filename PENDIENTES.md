@@ -236,12 +236,33 @@
 > Repo, deploy y dominio movidos a la organización NavioAzul. Ver `LOGROS.md` → sección Migración a NavioAzul.
 > Repo: `NavioAzul/octavo-fuego` · Team Vercel: `navio-azul` · Dominio: team `navio-azul`
 
-### 🔴 Bloqueante funcional
+### 🔴 Supabase — estado y lo que falta
 
-- [ ] **Supabase**: el proyecto `knxykgrifhaawrdoszzx` (el del `.env` de dev) **no existe** — está borrado, no pausado. Verificado por DNS con control positivo. Los valores reales del proyecto viejo son irrecuperables (`type: sensitive` en Vercel = write-only, no los devuelve ni el token del dueño).
-  - Acción: entrar a supabase.com → si el proyecto existe, restaurarlo; si no, crear uno y correr el esquema
-  - Cargar en Vercel: `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
-  - Mientras tanto: `/admin` corre en **mock**. El storefront no depende de Supabase (`PUBLIC_INVENTORY_PROVIDER=mock`)
+> El proyecto `knxykgrifhaawrdoszzx` **existe**: estaba pausado y quedó reactivado. GoTrue v2.199.0 responde.
+> Los valores originales del proyecto Vercel viejo son irrecuperables (`type: sensitive` en Vercel = write-only; no los devuelve ni el token del dueño), así que se rearmó la configuración a mano.
+
+- [x] **`PUBLIC_SUPABASE_URL`** = `https://knxykgrifhaawrdoszzx.supabase.co` — cargada en production + preview + development
+- [x] **`PUBLIC_SUPABASE_ANON_KEY`** = `sb_publishable_562tp8X0WqEEceEUZAIu6A_g74AwCEb` — cargada en los 3 environments
+- [ ] **`SUPABASE_SERVICE_ROLE_KEY`** — FALTA. Sin esta, `SUPABASE_CONFIGURED` sigue `false` y el admin corre en mock.
+  - Dónde: `https://supabase.com/dashboard/project/knxykgrifhaawrdoszzx/settings/api-keys` → pestaña **API Keys** → `sb_secret_...`
+  - Alternativa: pestaña **Legacy API keys** → `service_role` (JWT `eyJ...`). El código acepta ambos formatos.
+  - ⚠️ **Saltea RLS por completo** (acceso root a la base). Solo servidor, nunca en `PUBLIC_*`.
+- [ ] Redeploy después de cargarla (las `PUBLIC_*` se hornean en build time)
+
+### 🔴 Supabase — bug de RLS preexistente (bloquea el admin)
+
+- [ ] **`42P17 infinite recursion detected in policy for relation "usuarios"`**
+  - `productos` y `ordenes` devuelven **500** con cualquier key. `clientes` sí responde 200, así que el esquema existe y el problema es solo de policies.
+  - Causa: una policy sobre `usuarios` hace `SELECT ... FROM usuarios` dentro de su propia definición → Postgres aborta.
+  - Patrón típico a buscar:
+    ```sql
+    create policy "..." on usuarios for select
+      using (exists (select 1 from usuarios where id = auth.uid() and rol = 'admin'));
+    ```
+  - Fix: función `security definer` que consulte la tabla fuera del contexto de RLS, y la policy la invoca.
+  - **NO lo causó la migración** — está en la base desde antes.
+  - Pasos: `supabase login` → `supabase link --project-ref knxykgrifhaawrdoszzx` → `supabase db pull` para traer el esquema y todas las policies reales antes de escribir la migración.
+  - Impacto: storefront **no afectado** (`PUBLIC_INVENTORY_PROVIDER=mock`). Solo `/admin`.
 
 ### 🟡 Seguridad de la org
 
