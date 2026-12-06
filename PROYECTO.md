@@ -336,7 +336,7 @@ Tipos: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`
 | Recurso | URL |
 |---------|-----|
 | **Producción** | [www.octavofuego.com](https://www.octavofuego.com) |
-| **GitHub** | [octavofuegostore/octavo-fuego](https://github.com/octavofuegostore/octavo-fuego) |
+| **GitHub** | [NavioAzul/octavo-fuego](https://github.com/NavioAzul/octavo-fuego) |
 | **Instagram** | [@octavofuego](https://instagram.com/octavofuego) |
 | **Facebook** | [@octavofuego](https://facebook.com/octavofuego) |
 | **WhatsApp** | [+57 317 2137932](https://wa.me/573172137932) |
