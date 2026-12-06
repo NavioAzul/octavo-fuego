@@ -197,7 +197,7 @@
 ### 🔴 Pendiente Post-Lanzamiento
 
 ### Medición (IDs reales — código listo, espera cuentas)
-- [ ] Setear PUBLIC_CLARITY_ID=xziwkncxt5 en Vercel + redeploy
+- [x] Setear PUBLIC_CLARITY_ID=xziwkncxt5 en Vercel + redeploy — ✅ Dic 6, 2026: verificado en vivo en www.octavofuego.com (bootstrap Clarity corre con el ID correcto)
 - [ ] Crear/Obtener IDs GA4 (G-XXXX) y GTM (GTM-XXXX) — Pipeline Pipod usa GTM-KT7MTVGS
 - [ ] Setear PUBLIC_GA4_ID, PUBLIC_GTM_ID en Vercel
 - [ ] Checklist GTM web-config manual (9 pasos — lección Pipod #2986: sin esto, GA4 muestra CERO datos)
@@ -228,3 +228,73 @@
 - [ ] PR ⑤a 11 páginas SEO (6 trust + 5 landings)
 - [ ] PR ⑤b Hub EN B2B + wholesale price groups
 - [ ] PR ⑥ automatización admin: CI, deploy hook, notificaciones, stock alerts
+
+---
+
+## 🔀 Migración a NavioAzul — Diciembre 6, 2026
+
+> Repo, deploy y dominio movidos a la organización NavioAzul. Ver `LOGROS.md` → sección Migración a NavioAzul.
+> Repo: `NavioAzul/octavo-fuego` · Team Vercel: `navio-azul` · Dominio: team `navio-azul`
+
+### 🔴 Supabase — estado y lo que falta
+
+> El proyecto `knxykgrifhaawrdoszzx` **existe**: estaba pausado y quedó reactivado. GoTrue v2.199.0 responde.
+> Los valores originales del proyecto Vercel viejo son irrecuperables (`type: sensitive` en Vercel = write-only; no los devuelve ni el token del dueño), así que se rearmó la configuración a mano.
+
+- [x] **`PUBLIC_SUPABASE_URL`** = `https://knxykgrifhaawrdoszzx.supabase.co` — cargada en production + preview + development
+- [x] **`PUBLIC_SUPABASE_ANON_KEY`** = `sb_publishable_562tp8X0WqEEceEUZAIu6A_g74AwCEb` — cargada en los 3 environments
+- [ ] **`SUPABASE_SERVICE_ROLE_KEY`** — FALTA. Sin esta, `SUPABASE_CONFIGURED` sigue `false` y el admin corre en mock.
+  - Dónde: `https://supabase.com/dashboard/project/knxykgrifhaawrdoszzx/settings/api-keys` → pestaña **API Keys** → `sb_secret_...`
+  - Alternativa: pestaña **Legacy API keys** → `service_role` (JWT `eyJ...`). El código acepta ambos formatos.
+  - ⚠️ **Saltea RLS por completo** (acceso root a la base). Solo servidor, nunca en `PUBLIC_*`.
+- [ ] Redeploy después de cargarla (las `PUBLIC_*` se hornean en build time)
+
+### 🟡 Supabase — bug de RLS preexistente (latente, NO bloquea hoy)
+
+> Corregido tras verificar el camino real de datos: la app **nunca** usa la anon key.
+> `getSupabaseClient()` (el único que la usaría) tiene **cero imports** — es código muerto.
+> Todo acceso pasa por `import { supabase }` → **service role key**, que saltea RLS por completo. Por eso el bug no se manifiesta en la app.
+
+- [ ] **`42P17 infinite recursion detected in policy for relation "usuarios"`**
+  - Se reproduce con la key **publishable/anon**: `productos` y `ordenes` devuelven **500**. `clientes` responde `[]` (200), así que el esquema está sano y el problema es solo de policies.
+  - Con la **service role key** no aparece: ese rol tiene `BYPASSRLS`, las policies no se evalúan.
+  - Causa: una policy sobre `usuarios` hace `SELECT ... FROM usuarios` dentro de su propia definición → Postgres aborta.
+  - Patrón típico a buscar:
+    ```sql
+    create policy "..." on usuarios for select
+      using (exists (select 1 from usuarios where id = auth.uid() and rol = 'admin'));
+    ```
+  - Fix: función `security definer` que consulte la tabla fuera del contexto de RLS, y la policy la invoca.
+  - **NO lo causó la migración** — está en la base desde antes.
+  - Cuándo muerde: si algún día se habilita acceso client-side con la anon key, o si alguien consulta la REST API directo. Hoy no hay path.
+  - Pasos para arreglarlo igual: `supabase login` → `supabase link --project-ref knxykgrifhaawrdoszzx` → `supabase db pull` para traer el esquema y todas las policies reales antes de escribir la migración.
+  - Impacto actual: **ninguno**. Storefront en mock, admin en service_role.
+
+### 🔴 Admin login — NO funciona con las credenciales documentadas
+
+- [ ] **`admin@octavofuego.com` / `octavo2026` → "Credenciales inválidas"** en el proyecto nuevo (Dic 6, 2026)
+- ✅ **CAUSA CONFIRMADA (Dic 6, 2026)**: la tabla `usuarios` tiene **bcrypt**, y el código solo acepta `pbkdf2:`.
+  ```
+  admin@octavofuego.com   $2a$10$e9F…   60 chars   activo = true
+  edison@octavofuego.com  $2b$10$gFW…   60 chars   activo = true
+  ```
+  Las contraseñas están bien y los usuarios también. `verifyPassword()` devuelve `false` para **cualquier** formato que no empiece con `pbkdf2:` (ver `src-astro/src/lib/auth.ts:186-197`), así que el login falla con la contraseña correcta.
+- **Origen**: la migración a Web Crypto (`641c033`, v0.10.0 — ADR v2) reemplazó bcrypt por PBKDF2 en el código pero **nunca rehasheó las filas existentes**. Desde ese deploy nadie pudo loguearse.
+- **Opciones de arreglo**:
+  - **A (recomendada)** — soportar ambos formatos en `verifyPassword()`: si empieza con `$2a$`/`$2b$`/`$2y$` → `bcryptjs.compare()`; si empieza con `pbkdf2:` → Web Crypto. Requiere agregar `bcryptjs` (pure JS, el runtime es Node). Bonus: rehashear a pbkdf2 en el primer login exitoso, migración progresiva.
+  - **B (sin código)** — rehashear las 2 filas a `pbkdf2:sha256:600000:{salt}:{hash}` con la contraseña documentada `octavo2026`. Asume que nadie cambió la contraseña. Verificable antes con `select crypt('octavo2026', password_hash) = password_hash from usuarios;` (pgcrypto).
+- Nota: el fallback de credenciales hardcodeadas (`ADMIN_EMAIL`/`ADMIN_PASSWORD`) **ya no existe** en el código — la única vía es la tabla `usuarios`
+- ⚠️ Rate limit del login: 3 intentos, bloqueo de 30 s
+
+### 🟡 Seguridad de la org
+
+- [ ] **Remover `octavofuegostore` de la org NavioAzul** — se agregó solo para habilitar el transfer. Hoy tiene permiso `write` sobre `NavioAzul/octavo-fuego` heredado del permiso base de la org. `github.com/orgs/NavioAzul/people` (requiere `admin:org`, el token actual solo tiene `read:org`)
+- [ ] **Bajar el permiso base de la org de `write` a `read`** — cualquier miembro futuro escribe en todos los repos, incluido producción. `github.com/organizations/NavioAzul/settings/member_privileges`
+- [ ] **Revocar token Vercel de la cuenta `octavofuegostore`** (`vercel.com/account/tokens`) — se usó para el cutover y ya no hace falta
+- [ ] **Borrar los dominios del proyecto Vercel viejo** (`octavofuegostore-5021` / `prj_nAYclfhka5oMYF3lKqbC0rnR4ZY7`) — todavía lista `octavofuego.com` y `www.octavofuego.com` aunque ya los sirve el proyecto nuevo. No afecta el sitio, pero deja el estado ambiguo
+
+### 🟢 Plan y activación
+
+- [ ] **Plan Hobby → Pro**: el team `navio-azul` está en Hobby. Un sitio comercial en Hobby viola los ToS de Vercel
+- [ ] Revisar `BOLD_*`: las cargadas son **sandbox**. Si se activa Bold, reemplazar por credenciales de producción (el provider sigue en `mock`, así que hoy son inertes)
+- [ ] `PUBLIC_GA4_ID` / `PUBLIC_GTM_ID` / `PUBLIC_META_PIXEL_ID` / `PUBLIC_TIKTOK_PIXEL_ID`: nunca estuvieron en el proyecto viejo. El código las soporta env-gated, pero no hay IDs reales
