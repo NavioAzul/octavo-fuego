@@ -5,7 +5,10 @@
 - **Repo URL**: `https://github.com/NavioAzul/octavo-fuego`
 - **Active directory**: `/Users/calderonjosue_/clientes/activos/octavo-fuego/`
 - **Git Author**: Josue Calderon - Navio Azul `<luisjosue1205@gmail.com>`
-- **Deploy**: Vercel — team `navio-azul`, project `octavo-fuego`, Root Directory `src-astro`
+- **Deploy**: Vercel — team `navio-azul`, project `octavo-fuego`, Root Directory `src-astro`, Node `24.x`
+  - Production branch: `main` → https://octavo-fuego-ashen.vercel.app
+  - Preview: `develop` y ramas `feature/*`
+  - Security headers: `src-astro/vercel.json` (el `vercel.json` de la raíz es config muerta, Vercel lo ignora)
 
 ## Stack
 - **Framework**: Astro 6.1.3 (SSG + View Transitions)
