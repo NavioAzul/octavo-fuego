@@ -1346,7 +1346,8 @@ Pipeline: proposal → spec → design → tasks → apply (4 PRs) → verify �
 - `PUBLIC_CLARITY_ID=xziwkncxt5` verificado en vivo (`clarity("script","xziwkncxt5")`)
 - **3 variables de Supabase removidas**: apuntaban a `knxykgrifhaawrdoszzx.supabase.co`, que en ese momento **no resolvía** (proyecto pausado; se verificó con control positivo sobre `google.com` y `supabase.co`). Como `SUPABASE_CONFIGURED` solo chequea longitud de string, quedaba en `true` sobre un host inexistente y el admin fallaba **en silencio** en vez de caer a mock.
 - **Supabase reactivado y re-configurado**: el proyecto existe (GoTrue v2.199.0 activo). Cargadas `PUBLIC_SUPABASE_URL` y `PUBLIC_SUPABASE_ANON_KEY` (`sb_publishable_...`, formato nuevo que reemplaza al `anon key`) en los tres environments.
-- **Bug preexistente descubierto**: `42P17 infinite recursion detected in policy for relation "usuarios"` → `productos` y `ordenes` devuelven 500. `clientes` responde 200, así que el esquema está sano y el problema es exclusivamente de RLS. No lo causó la migración. Ver `PENDIENTES.md`.
+- **Bug preexistente descubierto**: `42P17 infinite recursion detected in policy for relation "usuarios"` → `productos` y `ordenes` devuelven 500 **con la anon key**. No lo causó la migración y **no afecta la app**: el único consumidor de la anon key (`getSupabaseClient()`) tiene cero imports, y todo el acceso real va por service role key, que saltea RLS. Ver `PENDIENTES.md`.
+- **`SUPABASE_SERVICE_ROLE_KEY` cargada** (`type: sensitive`, write-only por diseño) en los tres environments. `SUPABASE_CONFIGURED` pasa a `true`.
 - Variables que nunca existieron en producción (`PUBLIC_LOCATION_*`, `PUBLIC_LOW_STOCK_THRESHOLD`, `PUBLIC_WHATSAPP_PHONE`) auditadas una por una: **inertes o sin referencias** en el código
 
 ### 📁 Archivos modificados/creados

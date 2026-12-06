@@ -249,10 +249,15 @@
   - ⚠️ **Saltea RLS por completo** (acceso root a la base). Solo servidor, nunca en `PUBLIC_*`.
 - [ ] Redeploy después de cargarla (las `PUBLIC_*` se hornean en build time)
 
-### 🔴 Supabase — bug de RLS preexistente (bloquea el admin)
+### 🟡 Supabase — bug de RLS preexistente (latente, NO bloquea hoy)
+
+> Corregido tras verificar el camino real de datos: la app **nunca** usa la anon key.
+> `getSupabaseClient()` (el único que la usaría) tiene **cero imports** — es código muerto.
+> Todo acceso pasa por `import { supabase }` → **service role key**, que saltea RLS por completo. Por eso el bug no se manifiesta en la app.
 
 - [ ] **`42P17 infinite recursion detected in policy for relation "usuarios"`**
-  - `productos` y `ordenes` devuelven **500** con cualquier key. `clientes` sí responde 200, así que el esquema existe y el problema es solo de policies.
+  - Se reproduce con la key **publishable/anon**: `productos` y `ordenes` devuelven **500**. `clientes` responde `[]` (200), así que el esquema está sano y el problema es solo de policies.
+  - Con la **service role key** no aparece: ese rol tiene `BYPASSRLS`, las policies no se evalúan.
   - Causa: una policy sobre `usuarios` hace `SELECT ... FROM usuarios` dentro de su propia definición → Postgres aborta.
   - Patrón típico a buscar:
     ```sql
@@ -261,8 +266,9 @@
     ```
   - Fix: función `security definer` que consulte la tabla fuera del contexto de RLS, y la policy la invoca.
   - **NO lo causó la migración** — está en la base desde antes.
-  - Pasos: `supabase login` → `supabase link --project-ref knxykgrifhaawrdoszzx` → `supabase db pull` para traer el esquema y todas las policies reales antes de escribir la migración.
-  - Impacto: storefront **no afectado** (`PUBLIC_INVENTORY_PROVIDER=mock`). Solo `/admin`.
+  - Cuándo muerde: si algún día se habilita acceso client-side con la anon key, o si alguien consulta la REST API directo. Hoy no hay path.
+  - Pasos para arreglarlo igual: `supabase login` → `supabase link --project-ref knxykgrifhaawrdoszzx` → `supabase db pull` para traer el esquema y todas las policies reales antes de escribir la migración.
+  - Impacto actual: **ninguno**. Storefront en mock, admin en service_role.
 
 ### 🟡 Seguridad de la org
 
