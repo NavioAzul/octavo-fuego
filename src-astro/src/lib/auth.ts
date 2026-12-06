@@ -10,6 +10,7 @@
  */
 
 import { SignJWT, jwtVerify, type JWTPayload } from 'jose';
+import { compare as bcryptCompare } from 'bcryptjs';
 import { supabase } from '@/lib/supabase';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -185,7 +186,14 @@ async function pbkdf2Verify(password: string, stored: string): Promise<boolean> 
  * Verify a password against a stored hash.
  *
  * - `pbkdf2:` prefix → Web Crypto PBKDF2 verification
- * - Unknown prefix → returns `{ valid: false }`
+ * - `$2a$` / `$2b$` / `$2y$` → legacy bcrypt verification
+ * - Anything else → `false`
+ *
+ * The bcrypt branch exists for rows created before the Web Crypto migration
+ * (commit 641c033, v0.10.0), which swapped bcrypt for PBKDF2 without rehashing
+ * the existing `usuarios` rows. Those rows are upgraded to PBKDF2 on their next
+ * successful login — see `authenticateUser()`. Remove the branch once no
+ * `$2*` hashes remain.
  */
 export async function verifyPassword(
   password: string,
@@ -193,6 +201,13 @@ export async function verifyPassword(
 ): Promise<boolean> {
   if (stored.startsWith('pbkdf2:')) {
     return pbkdf2Verify(password, stored);
+  }
+  if (/^\$2[aby]\$/.test(stored)) {
+    try {
+      return await bcryptCompare(password, stored);
+    } catch {
+      return false;
+    }
   }
   return false;
 }
@@ -218,8 +233,22 @@ export async function authenticateUser(
     if (error || !data) return null;
     if (!data.activo) return null;
 
-    // Verify password using PBKDF2 (Web Crypto)
+    // Verify password: PBKDF2 (native) with a bcrypt fallback for legacy rows.
     if (!await verifyPassword(password, data.password_hash)) return null;
+
+    // Opportunistic upgrade: a legacy bcrypt row is re-hashed to PBKDF2 on its
+    // first successful login. Best-effort — never block a valid login on this.
+    if (/^\$2[aby]\$/.test(data.password_hash)) {
+      try {
+        const upgraded = await hashPassword(password);
+        await supabase
+          .from('usuarios')
+          .update({ password_hash: upgraded })
+          .eq('id', data.id);
+      } catch {
+        // ignore — the user is already authenticated
+      }
+    }
 
     const user: AuthUser = {
       id: data.id,
