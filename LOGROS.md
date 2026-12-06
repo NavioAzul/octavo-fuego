@@ -1308,4 +1308,59 @@ Pipeline: proposal → spec → design → tasks → apply (4 PRs) → verify �
 - src-astro/src/i18n/claims-compliance.test.ts — 5 tests anti-regresión claims
 - .env.example — 6 PUBLIC_* vars de medición
 
-*Última actualización: Agosto 9, 2026 — Sprint Lanzamiento Web*
+---
+
+## 🔀 Migración a NavioAzul — Diciembre 6, 2026
+
+> Consolidación de repositorio, deploy y dominio bajo la organización **NavioAzul**.
+> Objetivo: dejar de depender de la cuenta personal `octavofuegostore`.
+
+### ✅ Repositorio
+
+- **Transfer** `octavofuegostore/octavo-fuego` → `NavioAzul/octavo-fuego`
+- URL viejo responde `301` permanente · **20 tags, 7 ramas y todos los PRs históricos intactos**
+- Bloqueo resuelto: `octavofuegostore` no era miembro de la org. GitHub además **rechaza asignar `admin`/`maintain` como collaborator** en ese repo (solo acepta `push`), así que el rodeo estándar era inviable. Solución: invitar al owner a la org y transferir con su propio token.
+- Remote local actualizado; referencias corregidas en `AGENTS.md` y `PROYECTO.md`
+- **PR #70** → `main` (`05abcdf`) con los 3 commits de la migración
+
+### ✅ Vercel
+
+- Proyecto nuevo `navio-azul/octavo-fuego` (`prj_u15sunVITOCKdtNYMwdQkxclVWlo`)
+- **Root Directory `src-astro`** — el proyecto viejo también lo tenía, lo que confirma que el `vercel.json` de la raíz **nunca se aplicó en ningún lado**
+- Framework Astro · **Node `24.x`** (pinneado en `engines` de `package.json`)
+- **Security headers activos por primera vez**: CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Permissions-Policy vía `src-astro/vercel.json`
+- Vercel GitHub App instalada en la org (`installation 189818251`)
+- **Auto-deploy verificado**: push a `develop` → preview · push a `main` → production
+
+### ✅ Dominio — corte sin downtime
+
+- `octavofuego.com` + `www.octavofuego.com` movidos de la cuenta personal al team `navio-azul`
+- Verificación por **TXT** en Spaceship · CNAME de `www` → `cname.vercel-dns.com` (genérico, enruta por Host header)
+- Push de cuenta en Spaceship a `navioazul` **sin pérdida de la zona DNS**
+- `apex → 308 → www` · SSL Let's Encrypt automático
+- **Parity verificada**: la home quedó idéntica byte a byte contra la producción anterior
+
+### ✅ Variables de entorno
+
+- `JWT_SECRET` **rotado**
+- `PUBLIC_CLARITY_ID=xziwkncxt5` verificado en vivo (`clarity("script","xziwkncxt5")`)
+- **3 variables de Supabase removidas**: apuntaban a `knxykgrifhaawrdoszzx.supabase.co`, un proyecto **borrado** (verificado por DNS con control positivo). Como `SUPABASE_CONFIGURED` solo chequea longitud de string, quedaba en `true` sobre un host inexistente y el admin fallaba **en silencio** en vez de caer a mock.
+- Variables que nunca existieron en producción (`PUBLIC_LOCATION_*`, `PUBLIC_LOW_STOCK_THRESHOLD`, `PUBLIC_WHATSAPP_PHONE`) auditadas una por una: **inertes o sin referencias** en el código
+
+### 📁 Archivos modificados/creados
+
+- `src-astro/vercel.json` — NUEVO. Headers de seguridad (sin el catch-all redirect)
+- `src-astro/package.json` — `engines.node`: `>=22.12.0` → `24.x`
+- `AGENTS.md` — repo URL + topología de deploy y mapeo de ramas
+- `PROYECTO.md` — repo URL
+
+### 📚 Lecciones
+
+- Un **GitHub App instalado en una cuenta personal no cubre repos de una organización**. Son instalaciones independientes. Verificar con `GET /orgs/{org}/installations`, **no** con `/user/installations` (que exige token de GitHub App y devuelve un mensaje que parece "ninguna instalación").
+- Las env vars `sensitive` de Vercel son **write-only**: no se recuperan ni con `decrypt=true`, ni con `vercel env pull`, ni con el token del dueño.
+- **Verificar quién sirve un dominio por headers, no por status code.** Un `200` no distingue el proyecto viejo del nuevo; el header `Content-Security-Policy` sí.
+- Con `rootDirectory=src-astro`, `vercel deploy` debe correrse desde la **raíz del repo**; desde `src-astro` falla buscando `src-astro/src-astro`.
+
+---
+
+*Última actualización: Diciembre 6, 2026 — Migración a NavioAzul*

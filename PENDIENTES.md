@@ -197,7 +197,7 @@
 ### 🔴 Pendiente Post-Lanzamiento
 
 ### Medición (IDs reales — código listo, espera cuentas)
-- [ ] Setear PUBLIC_CLARITY_ID=xziwkncxt5 en Vercel + redeploy
+- [x] Setear PUBLIC_CLARITY_ID=xziwkncxt5 en Vercel + redeploy — ✅ Dic 6, 2026: verificado en vivo en www.octavofuego.com (bootstrap Clarity corre con el ID correcto)
 - [ ] Crear/Obtener IDs GA4 (G-XXXX) y GTM (GTM-XXXX) — Pipeline Pipod usa GTM-KT7MTVGS
 - [ ] Setear PUBLIC_GA4_ID, PUBLIC_GTM_ID en Vercel
 - [ ] Checklist GTM web-config manual (9 pasos — lección Pipod #2986: sin esto, GA4 muestra CERO datos)
@@ -228,3 +228,30 @@
 - [ ] PR ⑤a 11 páginas SEO (6 trust + 5 landings)
 - [ ] PR ⑤b Hub EN B2B + wholesale price groups
 - [ ] PR ⑥ automatización admin: CI, deploy hook, notificaciones, stock alerts
+
+---
+
+## 🔀 Migración a NavioAzul — Diciembre 6, 2026
+
+> Repo, deploy y dominio movidos a la organización NavioAzul. Ver `LOGROS.md` → sección Migración a NavioAzul.
+> Repo: `NavioAzul/octavo-fuego` · Team Vercel: `navio-azul` · Dominio: team `navio-azul`
+
+### 🔴 Bloqueante funcional
+
+- [ ] **Supabase**: el proyecto `knxykgrifhaawrdoszzx` (el del `.env` de dev) **no existe** — está borrado, no pausado. Verificado por DNS con control positivo. Los valores reales del proyecto viejo son irrecuperables (`type: sensitive` en Vercel = write-only, no los devuelve ni el token del dueño).
+  - Acción: entrar a supabase.com → si el proyecto existe, restaurarlo; si no, crear uno y correr el esquema
+  - Cargar en Vercel: `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+  - Mientras tanto: `/admin` corre en **mock**. El storefront no depende de Supabase (`PUBLIC_INVENTORY_PROVIDER=mock`)
+
+### 🟡 Seguridad de la org
+
+- [ ] **Remover `octavofuegostore` de la org NavioAzul** — se agregó solo para habilitar el transfer. Hoy tiene permiso `write` sobre `NavioAzul/octavo-fuego` heredado del permiso base de la org. `github.com/orgs/NavioAzul/people` (requiere `admin:org`, el token actual solo tiene `read:org`)
+- [ ] **Bajar el permiso base de la org de `write` a `read`** — cualquier miembro futuro escribe en todos los repos, incluido producción. `github.com/organizations/NavioAzul/settings/member_privileges`
+- [ ] **Revocar token Vercel de la cuenta `octavofuegostore`** (`vercel.com/account/tokens`) — se usó para el cutover y ya no hace falta
+- [ ] **Borrar los dominios del proyecto Vercel viejo** (`octavofuegostore-5021` / `prj_nAYclfhka5oMYF3lKqbC0rnR4ZY7`) — todavía lista `octavofuego.com` y `www.octavofuego.com` aunque ya los sirve el proyecto nuevo. No afecta el sitio, pero deja el estado ambiguo
+
+### 🟢 Plan y activación
+
+- [ ] **Plan Hobby → Pro**: el team `navio-azul` está en Hobby. Un sitio comercial en Hobby viola los ToS de Vercel
+- [ ] Revisar `BOLD_*`: las cargadas son **sandbox**. Si se activa Bold, reemplazar por credenciales de producción (el provider sigue en `mock`, así que hoy son inertes)
+- [ ] `PUBLIC_GA4_ID` / `PUBLIC_GTM_ID` / `PUBLIC_META_PIXEL_ID` / `PUBLIC_TIKTOK_PIXEL_ID`: nunca estuvieron en el proyecto viejo. El código las soporta env-gated, pero no hay IDs reales
