@@ -37,11 +37,8 @@ const matchedLocale = localeMatch ? localeMatch[1] : 'es';
 const restPath = localeMatch ? (localeMatch[2] || '/') : (pathname || '/');
 
 // Self-referencing canonical per locale — strip /es prefix for default locale
-// e.g. /es/tienda → https://www.octavofuego.com/tienda/, /en/tienda → https://www.octavofuego.com/en/tienda/
-// Always emitted with a trailing slash (trailingSlash: 'always') so the canonical
-// does not echo whichever form the client requested.
-const rawCanonicalPath = matchedLocale === 'es' ? restPath : Astro.url.pathname;
-const canonicalPath = rawCanonicalPath.endsWith('/') ? rawCanonicalPath : `${rawCanonicalPath}/`;
+// e.g. /es/tienda → https://www.octavofuego.com/tienda, /en/tienda → https://www.octavofuego.com/en/tienda
+const canonicalPath = matchedLocale === 'es' ? restPath : Astro.url.pathname;
 const canonicalUrl = new URL(canonicalPath, 'https://www.octavofuego.com').href;
 
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, 'https://www.octavofuego.com').href;
