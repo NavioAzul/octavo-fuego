@@ -243,11 +243,11 @@
 
 - [x] **`PUBLIC_SUPABASE_URL`** = `https://knxykgrifhaawrdoszzx.supabase.co` — cargada en production + preview + development
 - [x] **`PUBLIC_SUPABASE_ANON_KEY`** = `sb_publishable_562tp8X0WqEEceEUZAIu6A_g74AwCEb` — cargada en los 3 environments
-- [ ] **`SUPABASE_SERVICE_ROLE_KEY`** — FALTA. Sin esta, `SUPABASE_CONFIGURED` sigue `false` y el admin corre en mock.
+- [x] **`SUPABASE_SERVICE_ROLE_KEY`** — cargada en production + preview + development (`sb_secret_...`, `type: sensitive` = write-only por diseño). `SUPABASE_CONFIGURED` pasa a `true`.
   - Dónde: `https://supabase.com/dashboard/project/knxykgrifhaawrdoszzx/settings/api-keys` → pestaña **API Keys** → `sb_secret_...`
   - Alternativa: pestaña **Legacy API keys** → `service_role` (JWT `eyJ...`). El código acepta ambos formatos.
   - ⚠️ **Saltea RLS por completo** (acceso root a la base). Solo servidor, nunca en `PUBLIC_*`.
-- [ ] Redeploy después de cargarla (las `PUBLIC_*` se hornean en build time)
+- [x] Redeploy hecho después de cargarla (varios deploys posteriores, último `bab9592`)
 
 ### 🟡 Supabase — bug de RLS preexistente (latente, NO bloquea hoy)
 
@@ -325,12 +325,15 @@
 - Resuelto con `vercel promote <url> --yes`. Ahora `targets.production.id` coincide con el último deploy.
 - **Regla para el futuro:** después de un rollback, verificar `GET /v9/projects/{id}` → `targets.production.id`. Si no coincide con el último commit, la promoción automática está desactivada.
 
+> Números del **audit final** (Dic 6, 2026 — 188 páginas, 348 issues). Entre paréntesis, lo que se consiguió con el intento de trailing slashes (revertido): es el objetivo alcanzable.
+
 ### 🟠 Trailing slashes — reintentar con las rutas dinámicas cubiertas
 
 - [ ] Volver a `trailingSlash: 'always'` **solo después** de resolver el bug de producto
   - Se aplicó en PR #73 y se revirtió (`a5901ea` en main, `1cbd43b` en develop) porque los 5 productos pasaron a 404
-  - Beneficio medido: 353 → 185 issues (‑107 canonicalized, ‑66 orphan)
+  - Beneficio medido: 353 → 185 issues (**‑107 canonicalized, ‑66 orphan**)
   - Antes de reintentar: test de redirects por cada ruta dinámica, no solo las estáticas
+  - **Y después de cualquier rollback: verificar `targets.production.id`**, o los deploys nuevos no toman el dominio
 
 ### 🟡 Contenido — títulos y descripciones duplicados entre locales
 
@@ -339,9 +342,9 @@
   - Es el mismo contenido en 3 idiomas con el mismo título. Si el contenido **está** traducido, el título debería estarlo también
   - `hreflang` está bien puesto, así que Google no lo trata como duplicado puro, pero pierde la señal de unicidad
 
-### 🟡 Contenido — longitud
+### 🟡 Contenido — longitud y estructura
 
-- [ ] **27 títulos demasiado largos** (se truncan en SERP)
-- [ ] **24 meta descriptions demasiado largas**
-- [ ] **17 saltos en jerarquía de headings** (`h2` → `h4`)
-- [ ] **12 orphan pages** restantes (sin links internos)
+- [ ] **46 títulos demasiado largos** (se truncan en SERP) — *(27 con trailing slashes)*
+- [ ] **42 meta descriptions demasiado largas** — *(24 con trailing slashes)*
+- [ ] **19 saltos en jerarquía de headings** (`h2` → `h4`) — *(17 con trailing slashes)*
+- [ ] **78 orphan pages** (sin links internos) — *(12 con trailing slashes)*: casi todas son la versión con barra de URL que los links internos no usan
