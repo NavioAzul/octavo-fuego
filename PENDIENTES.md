@@ -290,9 +290,10 @@
 
 ### 🟡 Seguridad de la org
 
-- [ ] **Remover `octavofuegostore` de la org NavioAzul** — se agregó solo para habilitar el transfer. Hoy tiene permiso `write` sobre `NavioAzul/octavo-fuego` heredado del permiso base de la org. `github.com/orgs/NavioAzul/people` (requiere `admin:org`, el token actual solo tiene `read:org`)
-- [ ] **Bajar el permiso base de la org de `write` a `read`** — cualquier miembro futuro escribe en todos los repos, incluido producción. `github.com/organizations/NavioAzul/settings/member_privileges`
-- [ ] **Revocar token Vercel de la cuenta `octavofuegostore`** (`vercel.com/account/tokens`) — se usó para el cutover y ya no hace falta
+- [x] **Permiso `write` de `octavofuegostore` sobre el repo — QUITADO** (Dic 7). No venía del permiso base (la org ya estaba en `read`): era un grant **explícito de colaborador**. Removido vía API (`DELETE /repos/{owner}/{repo}/collaborators/{user}` → 204). Ahora hereda `read`.
+- [x] **Permiso base de la org** — ya estaba en `read`, no requería cambio
+- [ ] **Remover `octavofuegostore` de la org NavioAzul** — sigue como miembro activo. `DELETE /orgs/NavioAzul/members/octavofuegostore` devuelve **404** con el token actual (falta `admin:org`). Requiere web UI (`github.com/orgs/NavioAzul/people`) o `gh auth refresh -h github.com -s admin:org`
+- [ ] **Revocar token Vercel de la cuenta `octavofuegostore`** (`vercel.com/account/tokens`) — el archivo local se borró, pero el token sigue válido en Vercel. Solo se revoca desde el dashboard de esa cuenta
 - [ ] **Borrar los dominios del proyecto Vercel viejo** (`octavofuegostore-5021` / `prj_nAYclfhka5oMYF3lKqbC0rnR4ZY7`) — todavía lista `octavofuego.com` y `www.octavofuego.com` aunque ya los sirve el proyecto nuevo. No afecta el sitio, pero deja el estado ambiguo
 
 ### 🟢 Plan y activación
