@@ -15,6 +15,13 @@ interface Props {
   locale?: 'es' | 'en' | 'pt';
   ogImage?: string;
   ogType?: 'website' | 'product';
+  /**
+   * Overrides the computed canonical path. Use it on routes whose served URL does
+   * not match the site-wide convention (e.g. product pages, which live under an
+   * explicit /es prefix because the root form 301-redirects there).
+   * A canonical must always point at a URL that returns 200.
+   */
+  canonicalOverride?: string;
 }
 
 const {
@@ -22,7 +29,8 @@ const {
   description = 'Rapé do Acre, Sananga y Kuripes. Medicinas ancestrales amazónicas con propósito.',
   locale = 'es',
   ogImage = '/images/og-default.svg',
-  ogType = 'website'
+  ogType = 'website',
+  canonicalOverride
 } = Astro.props;
 
 const t = useTranslations(locale);
@@ -38,7 +46,8 @@ const restPath = localeMatch ? (localeMatch[2] || '/') : (pathname || '/');
 
 // Self-referencing canonical per locale — strip /es prefix for default locale
 // e.g. /es/tienda → https://www.octavofuego.com/tienda, /en/tienda → https://www.octavofuego.com/en/tienda
-const canonicalPath = matchedLocale === 'es' ? restPath : Astro.url.pathname;
+// Routes that break that convention (product pages) pass canonicalOverride.
+const canonicalPath = canonicalOverride ?? (matchedLocale === 'es' ? restPath : Astro.url.pathname);
 const canonicalUrl = new URL(canonicalPath, 'https://www.octavofuego.com').href;
 
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, 'https://www.octavofuego.com').href;

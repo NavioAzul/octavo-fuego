@@ -105,6 +105,7 @@ const viewItemScript = gtmId
   locale={locale_}
   ogType="product"
   ogImage="/images/og-default.svg"
+  canonicalOverride={`/${locale_}/tienda/rape/${product.slug}`}
 >
   <Fragment slot="head">
     <ProductJsonLd
@@ -118,7 +119,7 @@ const viewItemScript = gtmId
         etnia: '',
         tipo: 'rape',
         stock: 10,
-        url: `https://www.octavofuego.com/${locale_ === 'es' ? '' : locale_ + '/'}tienda/rape/${product.slug}`,
+        url: `https://www.octavofuego.com/${locale_}/tienda/rape/${product.slug}`,
         locale: locale_,
       }}
     />
