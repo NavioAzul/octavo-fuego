@@ -1407,4 +1407,46 @@ Un cambio de algoritmo de hashing **sin migración de datos** es un fallo silenc
 
 ---
 
-*Última actualización: Diciembre 6, 2026 — Migración a NavioAzul + fix de login*
+## 🔍 SEO — OpenSEO + auditoría (Diciembre 6, 2026)
+
+### 🔌 Conexión
+
+Proyecto `Octavo Fuego` creado en OpenSEO (`94cea301-1688-4788-9fb9-2d6f8df094ae`), dominio `octavofuego.com`, mercado Colombia (2170), idioma `es`. Crear proyecto no consume créditos.
+
+### 📊 Auditorías
+
+| # | Páginas | Issues | Contexto |
+|---|---|---|---|
+| 1 | 100 (tope) | 145 | línea base |
+| 2 | 188 | 353 | tope ampliado a 250 |
+| 3 | 226 | 185 | con trailing slashes (revertido) |
+
+Las tres corrieron con `runLighthouse` en la #2: **Performance 97-100 desktop / 94-99 mobile · SEO 100/100 · Accessibility 96-100 · Best practices 92 · LCP 0.9s / 1.7-2.9s · CLS 0.001-0.07**. Nada urgente en rendimiento.
+
+### ✅ Fix aplicado — host canónico (PR #72)
+
+`astro.config.mjs` (`site`), el sitemap, el redirect 308 del apex y la propiedad de GSC coincidían en `www`. Pero **110 URLs en 34 archivos** estaban hardcodeadas al apex.
+
+Cada página declaraba un canonical que redirige de vuelta a sí misma. El audit lo marcó en **95 de 100** páginas.
+
+- `https://octavofuego.com` → `https://www.octavofuego.com` (110 sitios, 34 archivos)
+- Sin tocar: emails `@octavofuego.com` y el `endsWith` de IndexNow (host-agnósticos)
+- `src/lib/seo/canonical.test.ts` — test de regresión que falla si el apex vuelve
+
+Verificado en vivo: canonical, `og:url`, JSON-LD `@id` y sitemap de `robots.txt`, todos en `www`.
+
+### ⚠️ Intento revertido — trailing slashes (PR #73, revertido)
+
+Astro en `trailingSlash: 'ignore'` servía `/blog` y `/blog/` con 200, y el canonical hacía eco de la forma pedida. El sitemap emite barras; los href internos no. Causa de **107 `canonicalized-page` + 78 `orphan-page`**.
+
+Se aplicó `trailingSlash: 'always'` + canonical normalizado. El audit bajó de 353 a 185 issues, **pero aparecieron 5 páginas 404**: las de producto, porque la ruta root `tienda/rape/[product].astro` fue eliminada en `0cbcae5` (PR #49, "remove duplicate route file"). `/tienda/rape/tsunu` pasa a 301 → `/es/...`, y la forma con barra no existe.
+
+**Revertido en producción** (`a5901ea`) y también en `develop` (`1cbd43b`) para que un merge futuro no lo re-aplique.
+
+### 📚 Lección
+
+Antes de cambiar la estructura de URLs hay que verificar **todas las rutas dinámicas**, no solo las estáticas. El audit fue el que lo detectó, no los tests: 100/100 pasaban y el build pasaba, porque el 404 solo aparece en runtime con la ruta slasheada. Un test de redirects por ruta dinámica lo habría atrapado.
+
+---
+
+*Última actualización: Diciembre 6, 2026 — Migración a NavioAzul + fix de login + auditoría SEO*
