@@ -1366,4 +1366,45 @@ Pipeline: proposal → spec → design → tasks → apply (4 PRs) → verify �
 
 ---
 
-*Última actualización: Diciembre 6, 2026 — Migración a NavioAzul*
+## 🔐 Fix — Login del admin roto por bcrypt (Diciembre 6, 2026)
+
+> Descubierto al intentar entrar al panel después de la migración. **No lo causó la migración**: viene desde `641c033` (v0.10.0, ADR v2).
+
+### 🐛 Causa raíz
+
+La migración a Web Crypto reemplazó bcrypt por PBKDF2 en el código pero **nunca rehasheó** las filas de `usuarios`. `verifyPassword()` devolvía `false` para cualquier hash que no empezara con `pbkdf2:`.
+
+```
+admin@octavofuego.com   $2a$10$e9F…   60 chars   activo = true
+edison@octavofuego.com  $2b$10$gFW…   60 chars   activo = true
+```
+
+Las contraseñas y los usuarios estaban perfectos. **Nadie pudo loguearse desde ese deploy.**
+
+Agravante: `authenticateUser()` hace `catch { return null }`, así que un error de conexión a la base y una contraseña incorrecta devuelven el mismo mensaje. Diagnóstico por fuerza bruta no era viable.
+
+### ✅ Fix (PR #71)
+
+- `verifyPassword()` despacha por prefijo: `pbkdf2:` → Web Crypto · `$2a$`/`$2b$`/`$2y$` → `bcryptjs` · otro → `false`
+- `authenticateUser()` rehashea a PBKDF2 en el **primer login exitoso** (best-effort, en `try/catch`, nunca bloquea la autenticación)
+- Dependencia nueva: `bcryptjs` (pure JS; el runtime de Vercel es Node)
+- `auth.test.ts` — 6 tests: bcrypt `$2a$`/`$2b$`/`$2y$`, pbkdf2, formatos desconocidos
+- `test-setup.ts` — stub de `JWT_SECRET`, que `auth.ts` exige al importarse y bloqueaba cualquier test
+
+### 📊 Verificación
+
+| Check | Resultado |
+|---|---|
+| `vitest run src/lib/auth.test.ts` | 6/6 |
+| `vitest run` (suite completa) | 99/99 · 11 archivos |
+| `npm run build` | ✅ |
+| Deploy producción | `ece3dfb`, ref `main`, READY |
+| Login en producción | ⏳ **pendiente de verificar por el usuario** |
+
+### 📚 Lección
+
+Un cambio de algoritmo de hashing **sin migración de datos** es un fallo silencioso perfecto: los tests nuevos pasan (generan hashes pbkdf2), el build pasa, el deploy pasa, y el login falla solo en producción con datos reales. La migración de hashes tiene que ir en el mismo commit que el cambio de verificador, o el verificador debe aceptar ambos formatos desde el día uno.
+
+---
+
+*Última actualización: Diciembre 6, 2026 — Migración a NavioAzul + fix de login*
