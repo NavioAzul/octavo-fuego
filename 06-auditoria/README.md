@@ -6,8 +6,8 @@ Auditoría total del sitio. Plan por fases y entregables.
 |---|---|---|
 | [`00-plan.md`](./00-plan.md) | Plan general — 6 fases, orden, costos, entregables | ✅ |
 | [`01-tecnico.md`](./01-tecnico.md) | Fase 1 — Auditoría técnica | ✅ |
-| `02-competencia.md` | Fase 2 — Competencia y mercado | ⏳ pendiente |
-| `03-geo-llm.md` | Fase 3 — GEO / visibilidad en LLMs | ⏳ pendiente |
+| [`02-competencia.md`](./02-competencia.md) | Fase 2 — Competencia y mercado | ✅ |
+| [`03-geo-llm.md`](./03-geo-llm.md) | Fase 3 — GEO / visibilidad en LLMs | ✅ (prompts + estimación; corrida pendiente) |
 | `04-cro.md` | Fase 4 — Conversión | ⏳ pendiente |
 | [`05-marca.md`](./05-marca.md) | Fase 5 — Marca y propuesta de valor | ✅ |
 | `06-copy.md` | Fase 6 — Copy | ⏳ pendiente |
