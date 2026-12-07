@@ -9,7 +9,7 @@ Auditoría total del sitio. Plan por fases y entregables.
 | `02-competencia.md` | Fase 2 — Competencia y mercado | ⏳ pendiente |
 | `03-geo-llm.md` | Fase 3 — GEO / visibilidad en LLMs | ⏳ pendiente |
 | `04-cro.md` | Fase 4 — Conversión | ⏳ pendiente |
-| `05-marca.md` | Fase 5 — Marca y propuesta de valor | ⏳ pendiente |
+| [`05-marca.md`](./05-marca.md) | Fase 5 — Marca y propuesta de valor | ✅ |
 | `06-copy.md` | Fase 6 — Copy | ⏳ pendiente |
 
 ## Datos de referencia
