@@ -105,7 +105,11 @@ const viewItemScript = gtmId
   locale={locale_}
   ogType="product"
   ogImage="/images/og-default.svg"
-  canonicalOverride={`/${locale_}/tienda/rape/${product.slug}`}
+  pathByLocale={{
+    es: `/es/tienda/rape/${product.slug}`,
+    en: `/en/tienda/rape/${product.slug}`,
+    pt: `/pt/tienda/rape/${product.slug}`,
+  }}
 >
   <Fragment slot="head">
     <ProductJsonLd

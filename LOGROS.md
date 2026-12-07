@@ -1447,6 +1447,25 @@ Se aplicó `trailingSlash: 'always'` + canonical normalizado. El audit bajó de 
 
 Antes de cambiar la estructura de URLs hay que verificar **todas las rutas dinámicas**, no solo las estáticas. El audit fue el que lo detectó, no los tests: 100/100 pasaban y el build pasaba, porque el 404 solo aparece en runtime con la ruta slasheada. Un test de redirects por ruta dinámica lo habría atrapado.
 
+### ✅ Fix aplicado — canonical de producto (PR #74)
+
+`/tienda/rape/<slug>` hace 301 a `/es/tienda/rape/<slug>` (redirects explícitos en `astro.config.mjs`, porque `prefixDefaultLocale: false` no genera rutas root para `[locale]` dinámicas). Pero el canonical seguía declarando la forma root, y **la forma root con barra final da 404**.
+
+Origen: `0cbcae5` (PR #49) eliminó `src/pages/tienda/rape/[product].astro`. **Preexistente, no lo causó la migración.**
+
+- `Layout.astro`: prop opcional `canonicalOverride` para rutas que rompen la convención del sitio
+- Página de producto + `ProductJsonLd.url`: apuntan a `/<locale>/tienda/rape/<slug>`, la URL que devuelve 200
+- Verificado en vivo: los 5 productos canonicalizan a URLs con **200**
+- Audit final: **0 `broken-page`** (eran 5)
+
+### ⚠️ Incidente — producción pineada
+
+El intento de rollback del PR #73 dejó el alias de producción **fijo** en `dpl_AVZPxj...` (`2bee0e4`). Los deploys siguientes se construían `READY` con `target: production` pero **el dominio seguía sirviendo el viejo**, así que el fix del PR #74 parecía no aplicarse.
+
+Se detectó comparando `targets.production.id` contra el último deployment — no por los logs, que mostraban todo verde. Resuelto con `vercel promote`.
+
+**Regla:** después de un rollback, verificar `GET /v9/projects/{id}` → `targets.production.id`. Si no coincide con el último commit, la promoción automática quedó desactivada.
+
 ---
 
-*Última actualización: Diciembre 6, 2026 — Migración a NavioAzul + fix de login + auditoría SEO*
+*Última actualización: Diciembre 6, 2026 — Migración a NavioAzul + fix de login + fixes SEO + audit OpenSEO*
