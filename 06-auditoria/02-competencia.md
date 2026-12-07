@@ -75,7 +75,45 @@ De 50 dominios que aparecen en las SERPs, la mayoría es ruido. Filtrados los ag
 
 **Ninguna es un competidor de e-commerce de rapé con posicionamiento establecido.** Son tiendas de otros productos o centros de retiro que mencionan el término de paso.
 
-### El contraste con el análisis interno
+### Los competidores que mencionaste: Haux y Ancestrina
+
+Medidos en Colombia (2170):
+
+| Dominio | Tráfico/mes | Keywords | Lectura |
+|---|---|---|---|
+| **`ancestrina.com`** | **91** | 29 | El competidor con presencia real |
+| `hauxmedicinaancestral.com` | 4 | 6 | Prácticamente invisible |
+| `hauxhauxshop.com` | sin datos | — | No rankea en Colombia (es internacional) |
+
+**Haux está fragmentado en al menos cuatro dominios** (`hauxhauxshop.com`, `hauxmedicine.com`, `hauxmedicinaancestral.com`, y vendido por terceros como `rapee.shop`). Esa dispersión le cuesta autoridad: ninguno de los cuatro tiene tracción orgánica en Colombia.
+
+### El dato que cambia la lectura: Ancestrina vive de su marca
+
+Desglose de sus 91 visitas mensuales:
+
+| Keyword | Posición | Volumen | Tráfico |
+|---|---|---|---|
+| `ancestrina` | **1** | 140 | **82.4** |
+| `rapé que es` | 17 | 1.600 | 4.3 |
+| `peyote` | 49 | 2.900 | 1.5 |
+| `estrés postraumático` | 65 | 2.900 | 0.7 |
+| `colores chakras` | 40 | 590 | 0.2 |
+| resto (long-tail informativo) | 40-102 | — | ~2 |
+
+**El 90% de su tráfico orgánico es su propio nombre de marca.** Y **cero** keywords comerciales: no aparece en "comprar rapé", "rapé colombia", "rapé precio", "rapé bogotá".
+
+El resto son posiciones 40-87 en términos informativos sin relación comercial (peyote, chakras, estrés postraumático).
+
+### Qué significa
+
+1. **Nadie captura la intención comercial en Colombia.** Ni el competidor más cercano.
+2. **Ancestrina creció por marca, no por SEO.** Que rankee #1 en su nombre significa que la gente lo busca — lo construyó en Instagram y el buscador lo captura después.
+3. **Para Octavo Fuego el SEO solo no genera tráfico en esta categoría.** El patrón que funciona es: marca primero, búsqueda después. El SEO de contenido es siembra a 6-12 meses.
+4. **Pero el espacio comercial sigue vacío.** Quien rankee para "comprar rapé en Colombia" no compite contra nadie.
+
+---
+
+## El contraste con el análisis interno
 
 `01-estrategia/octavofuego_analisis_competitivo.md` identifica como competidores a **Queen of the Forest**, **Flores do Astral**, **Medicina Sagrada** y **Plaza Vegana**.
 
