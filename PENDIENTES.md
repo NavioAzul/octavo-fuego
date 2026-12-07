@@ -327,17 +327,24 @@
 
 > Números del **audit final** (Dic 6, 2026 — 188 páginas, 348 issues). Entre paréntesis, lo que se consiguió con el intento de trailing slashes (revertido): es el objetivo alcanzable.
 
-### 🔴 Sitemap lista URLs no canónicas (hallazgo Dic 7)
+### ✅ Sitemap con URLs canónicas — RESUELTO (Dic 7, `1056a2d`)
 
-- [ ] **81 de 83 `<loc>` del sitemap usan prefijo `/es/`**, mientras los canonical apuntan a la raíz
-  - `@astrojs/sitemap` arma las entradas desde los archivos prerenderizados; las versiones `/es/` son las que existen en disco, y las root son SSR
-  - Ejemplo: el sitemap tiene `/es/blog/` pero no `/blog/`; tiene `/es/tienda/` pero no `/tienda/`
-  - Efecto: Google recibe un inventario de URLs que no son las canónicas. Afecta a todo el sitio, no solo a productos
-  - **Preexistente**, no lo causó el trabajo de URL consistency
-  - Fix: `serialize` en la config de `@astrojs/sitemap` que quite el prefijo del locale por defecto y deduplique
-  - Verificación posterior: cada `<loc>` debe coincidir con el canonical de su página
+- [x] **81 de 83 `<loc>` usaban prefijo `/es/`** mientras los canonical apuntan a la raíz
+  - `@astrojs/sitemap` solo ve archivos prerenderizados; las versiones `/es/` son las que existen en disco y las root son SSR
+  - Fix: `serialize` reescribe `/es/...` → `.../`; `filter` descarta el `/es/` raíz que colapsaba a `/` y generaba duplicado
+  - Resultado: **82 locs, 0 con `/es/`, 0 duplicados**, cada una coincide con su canonical
 
-### 🟠 Trailing slashes — reintentar con las rutas dinámicas cubiertas
+### ✅ Trailing slashes y rutas root de producto — RESUELTO (Dic 7, `391b131` + `7630a8f` + `6f97506`)
+
+- [x] `trailingSlash: 'always'` + ruta root `/tienda/rape/[product].astro`
+  - Causa del fracaso anterior: los redirects de `astro.config.mjs` se registran con **prioridad superior a cualquier ruta**
+  - Verificado primero en preview con el bypass de automatización, después en producción
+- [x] Sitemap ↔ canonical alineados
+- [x] Jerarquía de headings: 19 → **0** (`ProductCard` + `QuickReferenceTable`)
+
+**Resultado global de la auditoría: 348 → 141 issues (‑59%).** `orphan-page` 78→0, `heading-order-skip` 19→0, canonical+orphan ‑85% (criterio del spec: ‑80% ✅). Detalle en `openspec/changes/seo-url-consistency/verify-report.md`.
+
+### 🟠 Trailing slashes — historial (cerrado)
 
 - [ ] Volver a `trailingSlash: 'always'` **solo después** de resolver el bug de producto
   - Se aplicó en PR #73 y se revirtió (`a5901ea` en main, `1cbd43b` en develop) porque los 5 productos pasaron a 404
