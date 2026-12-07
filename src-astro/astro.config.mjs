@@ -8,6 +8,10 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   adapter: vercel(),
   site: 'https://www.octavofuego.com',
+  // One URL form only. The sitemap already emits trailing slashes and the
+  // @astrojs/vercel adapter emits a single 308 rule for the whole site
+  // (/x -> /x/). Static files with extensions are exempt.
+  trailingSlash: 'always',
   integrations: [
     react(),
     icon({
@@ -96,15 +100,11 @@ export default defineConfig({
     '/catalogo/parika': '/tienda/rape/parika',
     '/catalogo/cumaru-de-cheiro': '/tienda/rape/cumaru-de-cheiro',
     '/catalogo/vena-de-paje': '/tienda/rape/vena-de-paje',
-    // i18n: prefixDefaultLocale:false no genera rutas root para [locale] dinámicas
-    // Redirect explícito para que /tienda/rape/[slug] funcione sin /es/
-    '/tienda/rape/tsunu': '/es/tienda/rape/tsunu',
-    '/tienda/rape/pixuri': '/es/tienda/rape/pixuri',
-    '/tienda/rape/parika': '/es/tienda/rape/parika',
-    '/tienda/rape/cumaru-de-cheiro': '/es/tienda/rape/cumaru-de-cheiro',
-    '/tienda/rape/vena-de-paje': '/es/tienda/rape/vena-de-paje',
+    // i18n: prefixDefaultLocale:false no genera rutas root para [locale] dinámicas,
+    // así que src/pages/tienda/rape/[product].astro sirve el locale por defecto
+    // (wrapper SSG sobre la página [locale]). Ya no hay redirects a /es/.
     // Redirect slugs viejos → nuevos
-    '/tienda/rape/tisunu': '/es/tienda/rape/tsunu',
+    '/tienda/rape/tisunu': '/tienda/rape/tsunu',
     '/es/tienda/rape/tisunu': '/es/tienda/rape/tsunu',
     '/en/tienda/rape/tisunu': '/en/tienda/rape/tsunu',
     '/pt/tienda/rape/tisunu': '/pt/tienda/rape/tsunu',
