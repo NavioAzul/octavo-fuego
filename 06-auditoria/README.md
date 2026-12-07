@@ -1,0 +1,26 @@
+# 06 — Auditoría
+
+Auditoría total del sitio. Plan por fases y entregables.
+
+| Archivo | Fase | Estado |
+|---|---|---|
+| [`00-plan.md`](./00-plan.md) | Plan general — 6 fases, orden, costos, entregables | ✅ |
+| [`01-tecnico.md`](./01-tecnico.md) | Fase 1 — Auditoría técnica | ✅ |
+| `02-competencia.md` | Fase 2 — Competencia y mercado | ⏳ pendiente |
+| `03-geo-llm.md` | Fase 3 — GEO / visibilidad en LLMs | ⏳ pendiente |
+| `04-cro.md` | Fase 4 — Conversión | ⏳ pendiente |
+| `05-marca.md` | Fase 5 — Marca y propuesta de valor | ⏳ pendiente |
+| `06-copy.md` | Fase 6 — Copy | ⏳ pendiente |
+
+## Datos de referencia
+
+- Sitio: https://www.octavofuego.com
+- Proyecto OpenSEO: `94cea301-1688-4788-9fb9-2d6f8df094ae`
+  → https://app.openseo.so/p/94cea301-1688-4788-9fb9-2d6f8df094ae
+- Última auditoría: `f7deabc5-604b-43b2-a477-b8f6e2420846` (188 páginas)
+- Repo: `NavioAzul/octavo-fuego` · Deploy: team `navio-azul`
+
+## Contexto relacionado
+
+- `LOGROS.md` → sección "SEO — OpenSEO + auditoría"
+- `PENDIENTES.md` → sección "SEO — Pendientes de la auditoría OpenSEO"
