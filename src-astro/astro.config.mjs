@@ -8,6 +8,10 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   adapter: vercel(),
   site: 'https://www.octavofuego.com',
+  // One URL form only. The sitemap already emits trailing slashes and the Vercel
+  // project enforces the 308 for the slashless form, so /x is not a second,
+  // indexable copy of /x/. Keep this in sync with the project setting.
+  trailingSlash: 'always',
   integrations: [
     react(),
     icon({
