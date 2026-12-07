@@ -70,16 +70,29 @@ export default defineConfig({
       },
     }),
     sitemap({
+      // @astrojs/sitemap can only see prerendered files, and for the default
+      // locale those are the /es/ ones (root pages are mostly SSR). So scan the
+      // /es/ entries and rewrite them to their canonical root URL below: the
+      // canonical for the default locale is the root path, not /es/.
       filter: (page) => {
         const url = new URL(page);
         const path = url.pathname;
-        // Only list URLs that actually build as static files:
-        // root home, cart, and locale-prefixed pages (/es|en|pt/*).
-        // Root-level duplicates of [locale] pages (e.g. /faq, /tienda) are
-        // SSR-only dead routes and must not be indexed.
         if (path === '/') return true;
         if (path === '/carrito' || path === '/carrito/') return true;
+        // /es/ collapses to / above; keep only the explicit root entry
+        if (path === '/es' || path === '/es/') return false;
         return /^\/(es|en|pt)\//.test(path);
+      },
+      serialize: (item) => {
+        const url = new URL(item.url);
+        // /es/blog/ -> /blog/ ; /en/... and /pt/... keep their prefix
+        if (url.pathname === '/es/' || url.pathname === '/es') {
+          url.pathname = '/';
+        } else if (url.pathname.startsWith('/es/')) {
+          url.pathname = url.pathname.replace(/^\/es/, '');
+        }
+        item.url = url.href;
+        return item;
       },
       changefreq: 'weekly',
       priority: 0.7,

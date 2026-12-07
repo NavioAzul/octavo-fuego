@@ -327,6 +327,16 @@
 
 > Números del **audit final** (Dic 6, 2026 — 188 páginas, 348 issues). Entre paréntesis, lo que se consiguió con el intento de trailing slashes (revertido): es el objetivo alcanzable.
 
+### 🔴 Sitemap lista URLs no canónicas (hallazgo Dic 7)
+
+- [ ] **81 de 83 `<loc>` del sitemap usan prefijo `/es/`**, mientras los canonical apuntan a la raíz
+  - `@astrojs/sitemap` arma las entradas desde los archivos prerenderizados; las versiones `/es/` son las que existen en disco, y las root son SSR
+  - Ejemplo: el sitemap tiene `/es/blog/` pero no `/blog/`; tiene `/es/tienda/` pero no `/tienda/`
+  - Efecto: Google recibe un inventario de URLs que no son las canónicas. Afecta a todo el sitio, no solo a productos
+  - **Preexistente**, no lo causó el trabajo de URL consistency
+  - Fix: `serialize` en la config de `@astrojs/sitemap` que quite el prefijo del locale por defecto y deduplique
+  - Verificación posterior: cada `<loc>` debe coincidir con el canonical de su página
+
 ### 🟠 Trailing slashes — reintentar con las rutas dinámicas cubiertas
 
 - [ ] Volver a `trailingSlash: 'always'` **solo después** de resolver el bug de producto
