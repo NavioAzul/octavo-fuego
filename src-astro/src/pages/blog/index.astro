@@ -96,20 +96,20 @@ function getCategoryLabel(category: string) {
 const blogSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  '@id': `https://octavofuego.com${baseUrl}/blog#collection`,
-  'url': `https://octavofuego.com${baseUrl}/blog`,
+  '@id': `https://www.octavofuego.com${baseUrl}/blog#collection`,
+  'url': `https://www.octavofuego.com${baseUrl}/blog`,
   'name': 'Blog | Octavo Fuego',
   'description': 'Artículos sobre medicina ancestral amazónica, ceremonias, tradiciones y bienestar espiritual.',
   'isPartOf': {
     '@type': 'WebSite',
-    '@id': 'https://octavofuego.com/#website',
+    '@id': 'https://www.octavofuego.com/#website',
   },
   'mainEntity': {
     '@type': 'ItemList',
     'itemListElement': allPosts.map((post, i) => ({
       '@type': 'ListItem',
       'position': i + 1,
-      'url': `https://octavofuego.com${baseUrl}/blog/${post.slug}`,
+      'url': `https://www.octavofuego.com${baseUrl}/blog/${post.slug}`,
     })),
   },
 };

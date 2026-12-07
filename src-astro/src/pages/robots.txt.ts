@@ -19,7 +19,7 @@ Disallow: /carrito/
 Disallow: /admin
 
 # Sitemap
-Sitemap: https://octavofuego.com/sitemap-index.xml
+Sitemap: https://www.octavofuego.com/sitemap-index.xml
 
 # Crawl delay for polite bots
 Crawl-delay: 1

@@ -5,7 +5,7 @@
  * Combines WebPage, WebSite, and ItemList in a single
  * <script type="application/ld+json"> block.
  * Does NOT include Organization — Layout.astro already renders OrganizationJsonLd
- * with @id: 'https://octavofuego.com/#organization' which is referenced here.
+ * with @id: 'https://www.octavofuego.com/#organization' which is referenced here.
  */
 import type { Locale } from '@/i18n';
 import { localeUrl } from '@/i18n/links';
@@ -16,7 +16,7 @@ export interface Props {
 
 const { locale = 'es' } = Astro.props;
 
-const BASE = 'https://octavofuego.com';
+const BASE = 'https://www.octavofuego.com';
 
 const pageName = locale === 'es' ? 'Inicio' : locale === 'en' ? 'Home' : 'Início';
 const pageDescription =

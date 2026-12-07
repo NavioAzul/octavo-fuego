@@ -15,11 +15,11 @@ const { name, jobTitle, url, sameAs } = Astro.props;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  '@id': 'https://octavofuego.com/#person',
+  '@id': 'https://www.octavofuego.com/#person',
   name,
   affiliation: {
     '@type': 'Organization',
-    '@id': 'https://octavofuego.com/#organization',
+    '@id': 'https://www.octavofuego.com/#organization',
   },
   ...(jobTitle && { jobTitle }),
   ...(url && { url }),

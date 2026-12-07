@@ -37,11 +37,11 @@ const matchedLocale = localeMatch ? localeMatch[1] : 'es';
 const restPath = localeMatch ? (localeMatch[2] || '/') : (pathname || '/');
 
 // Self-referencing canonical per locale — strip /es prefix for default locale
-// e.g. /es/tienda → https://octavofuego.com/tienda, /en/tienda → https://octavofuego.com/en/tienda
+// e.g. /es/tienda → https://www.octavofuego.com/tienda, /en/tienda → https://www.octavofuego.com/en/tienda
 const canonicalPath = matchedLocale === 'es' ? restPath : Astro.url.pathname;
-const canonicalUrl = new URL(canonicalPath, 'https://octavofuego.com').href;
+const canonicalUrl = new URL(canonicalPath, 'https://www.octavofuego.com').href;
 
-const absoluteOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, 'https://octavofuego.com').href;
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, 'https://www.octavofuego.com').href;
 
 // F6.1.2: Language-only hreflang (no region subtags) + x-default pointing to ES
 const hreflangLocales = [
@@ -87,10 +87,10 @@ const { gtmId } = measurementConfig;
     <!-- Hreflang Tags (language-only: es, en, pt) -->
     {
       hreflangLocales.map(({ tag, urlPrefix }) => (
-        <link rel="alternate" hreflang={tag} href={`https://octavofuego.com${urlPrefix}${restPath}`} />
+        <link rel="alternate" hreflang={tag} href={`https://www.octavofuego.com${urlPrefix}${restPath}`} />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={`https://octavofuego.com${restPath}`} />
+    <link rel="alternate" hreflang="x-default" href={`https://www.octavofuego.com${restPath}`} />
     
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />

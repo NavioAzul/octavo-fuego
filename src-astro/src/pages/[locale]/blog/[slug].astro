@@ -422,8 +422,8 @@ function renderMarkdown(content: string): string {
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    '@id': `https://octavofuego.com${Astro.url.pathname}#article`,
-    'mainEntityOfPage': `https://octavofuego.com${Astro.url.pathname}`,
+    '@id': `https://www.octavofuego.com${Astro.url.pathname}#article`,
+    'mainEntityOfPage': `https://www.octavofuego.com${Astro.url.pathname}`,
     'headline': getLocaleValue(post.title),
     'description': getLocaleValue(post.excerpt),
     'image': post.coverImage,
@@ -433,18 +433,18 @@ function renderMarkdown(content: string): string {
     'author': [
       {
         '@type': 'Person',
-        '@id': 'https://octavofuego.com/#person',
+        '@id': 'https://www.octavofuego.com/#person',
       },
       {
         '@type': 'Person',
-        '@id': 'https://octavofuego.com/#person-edison',
+        '@id': 'https://www.octavofuego.com/#person-edison',
       },
     ],
     'publisher': {
       '@type': 'Organization',
-      '@id': 'https://octavofuego.com/#organization',
+      '@id': 'https://www.octavofuego.com/#organization',
       'name': 'Octavo Fuego',
-      'url': 'https://octavofuego.com'
+      'url': 'https://www.octavofuego.com'
     }
   })} />
   <PersonJsonLd
@@ -460,12 +460,12 @@ function renderMarkdown(content: string): string {
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Person',
-    '@id': 'https://octavofuego.com/#person-edison',
+    '@id': 'https://www.octavofuego.com/#person-edison',
     name: 'Edison Ramírez',
     jobTitle: 'Cofundador & Maestro Rapé Maker',
     affiliation: {
       '@type': 'Organization',
-      '@id': 'https://octavofuego.com/#organization',
+      '@id': 'https://www.octavofuego.com/#organization',
     },
   })} />
   <article>

@@ -314,8 +314,8 @@ function renderMarkdown(content: string): string {
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    '@id': `https://octavofuego.com${Astro.url.pathname}#article`,
-    'mainEntityOfPage': `https://octavofuego.com${Astro.url.pathname}`,
+    '@id': `https://www.octavofuego.com${Astro.url.pathname}#article`,
+    'mainEntityOfPage': `https://www.octavofuego.com${Astro.url.pathname}`,
     'headline': post.title,
     'description': post.excerpt,
     'image': post.coverImage,
@@ -324,15 +324,15 @@ function renderMarkdown(content: string): string {
     'articleSection': post.category,
     'author': {
       '@type': 'Organization',
-      '@id': 'https://octavofuego.com/#organization',
+      '@id': 'https://www.octavofuego.com/#organization',
       'name': post.author,
-      'url': 'https://octavofuego.com'
+      'url': 'https://www.octavofuego.com'
     },
     'publisher': {
       '@type': 'Organization',
-      '@id': 'https://octavofuego.com/#organization',
+      '@id': 'https://www.octavofuego.com/#organization',
       'name': 'Octavo Fuego',
-      'url': 'https://octavofuego.com'
+      'url': 'https://www.octavofuego.com'
     }
   })} />
   <article>

@@ -273,6 +273,8 @@
 ### 🔴 Admin login — NO funciona con las credenciales documentadas
 
 - [ ] **`admin@octavofuego.com` / `octavo2026` → "Credenciales inválidas"** en el proyecto nuevo (Dic 6, 2026)
+  - **Fix desplegado** (PR #71 → `main` `ece3dfb`, deploy READY). Pendiente: **verificar el login en producción**.
+  - Tras el primer login exitoso, la fila se rehashea sola: `select email, left(password_hash,10) from usuarios;` debe mostrar `pbkdf2:sha` en vez de `$2a$10$e9F`.
 - ✅ **CAUSA CONFIRMADA (Dic 6, 2026)**: la tabla `usuarios` tiene **bcrypt**, y el código solo acepta `pbkdf2:`.
   ```
   admin@octavofuego.com   $2a$10$e9F…   60 chars   activo = true
