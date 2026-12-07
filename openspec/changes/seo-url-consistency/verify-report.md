@@ -1,17 +1,31 @@
 # Verify Report: SEO URL Consistency
 
-## Estado: REQ-1, REQ-2 y REQ-3 aplicados y verificados. REQ-4 pendiente.
-
-| REQ | Estado |
-|---|---|
-| REQ-1 hreflang coherente | ✅ |
-| REQ-2 ruta root de producto | ✅ |
-| REQ-3 una sola forma de URL | ✅ (con una desviación medida) |
-| REQ-4 jerarquía de headings | ⏳ |
+## Estado: ✅ REQ-1, REQ-2, REQ-3 y REQ-4 aplicados y verificados en producción
 
 ---
 
-## REQ-1 — verificado
+## Resultado final
+
+| Issue | Línea base | Final | Δ |
+|---|---|---|---|
+| `canonicalized-page` | 102 | **27** | ‑75 |
+| `orphan-page` | 78 | **0** | ‑78 ✅ |
+| `heading-order-skip` | 19 | **0** | ‑19 ✅ |
+| `title-too-long` | 46 | 28 | ‑18 |
+| `meta-description-too-long` | 42 | 25 | ‑17 |
+| `duplicate-title` | 34 | 34 | 0 |
+| `duplicate-meta-description` | 27 | 27 | 0 |
+| `broken-page` | 0 | **0** | — |
+| **Total** | **348** | **141** | **‑207 (‑59%)** |
+
+**Criterio de éxito del spec:** ‑80% en `canonicalized-page` + `orphan-page`.
+Resultado: 180 → 27 = **‑85%**. ✅ **Cumplido y superado.**
+
+Los 27 `canonicalized-page` restantes son variantes `/en/`, `/pt/` y `?filter=` que canonicalizan a su base — comportamiento intencional, no un defecto.
+
+---
+
+## REQ-1 — hreflang coherente con canonical
 
 Producción `7041bd7` (PR #75):
 
@@ -23,71 +37,73 @@ Producción `7041bd7` (PR #75):
 <link rel="alternate" hreflang="x-default" href="https://www.octavofuego.com/es/tienda/rape/tsunu">
 ```
 
-Antes: `es` y `x-default` → 404, canonical fuera del set. Ahora los 4 targets son 200 y el canonical está en el set.
+Antes: `es` y `x-default` → **404**, canonical fuera del set → cluster descartado. Ahora los 4 targets son 200 y el canonical está en el set.
 
 ---
 
-## REQ-2 — verificado en preview y producción
+## REQ-2 — ruta root de producto
 
-`391b131` (PR #76), verificado primero en el preview `octavo-fuego-iodmi2cu8` con el bypass de automatización.
+`391b131` (PR #76), verificado en preview **y** producción:
 
-| Ruta | Preview | Producción |
-|---|---|---|
-| `/tienda/rape/tsunu` | 308 → `/tsunu/` | 308 → `/tsunu/` |
-| `/tienda/rape/tsunu/` | 200 | 200 |
-| los 5 productos | 200 | 200 |
-| `/es/tienda/rape/tsunu/` | 200 | 200 |
-| `/en/`, `/pt/` | 200 | 200 |
+| Ruta | Resultado |
+|---|---|
+| `/tienda/rape/<slug>` | 308 → `/<slug>/` |
+| `/tienda/rape/<slug>/` | 200 |
+| los 5 productos | 200 |
+| `/es/`, `/en/`, `/pt/` | 200 |
 
-Canonical en producción:
+Canonical final del producto:
 
 ```html
 <link rel="canonical" href="https://www.octavofuego.com/tienda/rape/tsunu/">
 <link rel="alternate" hreflang="es"        href="https://www.octavofuego.com/tienda/rape/tsunu/">
-<link rel="alternate" hreflang="en"        href="https://www.octavofuego.com/en/tienda/rape/tsunu/">
-<link rel="alternate" hreflang="pt"        href="https://www.octavofuego.com/pt/tienda/rape/tsunu/">
 <link rel="alternate" hreflang="x-default" href="https://www.octavofuego.com/tienda/rape/tsunu/">
 ```
 
 ---
 
-## REQ-3 — verificado, con desviación en la métrica
-
-Preview y producción, mismas respuestas:
+## REQ-3 — una sola forma de URL
 
 | Ruta | Resultado |
 |---|---|
-| `/blog` | 308 → `/blog/` → 200 |
-| `/blog/<slug>` | 308 → `/<slug>/` → 200 |
+| `/blog`, `/blog/<slug>` | 308 → forma con barra → 200 |
 | `/carrito/` | 200 |
 | `/admin` → `/admin/` → `/admin/login` → `/admin/login/` | cadena de 3 redirects, termina 200 |
 | `/robots.txt`, `/sitemap-index.xml`, `/favicon.ico` | 200, sin redirect |
 
-`targets.production.id` coincidió con el último deployment después del merge: sin pinning.
+`targets.production.id` coincidió con el último deployment después de cada merge: sin pinning.
 
-### Auditoría final (226 páginas)
+### Sitemap (T16, `1056a2d`)
 
-| Issue | Antes | Después | Δ |
-|---|---|---|---|
-| `canonicalized-page` | 102 | 39 | **‑63** |
-| `orphan-page` | 78 | 12 | **‑66** |
-| `title-too-long` | 46 | 32 | ‑14 |
-| `meta-description-too-long` | 42 | 28 | ‑14 |
-| `heading-order-skip` | 19 | 17 | ‑2 |
-| `duplicate-title` | 34 | 34 | 0 |
-| `duplicate-meta-description` | 27 | 27 | 0 |
-| **`broken-page`** | 0 | **0** | — |
-| **Total** | **348** | **189** | **‑159 (‑46%)** |
+| | Antes | Después |
+|---|---|---|
+| `<loc>` totales | 83 | 82 |
+| con prefijo `/es/` | 81 | **0** |
+| duplicados | 0 | 0 |
+| `<loc>` = canonical | ❌ | ✅ |
 
-### Desviación respecto al criterio de éxito
-
-El spec pedía "‑80% en `canonicalized-page` + `orphan-page`". Se logró **‑72%** (180 → 51). La diferencia son las URLs `/es/...` y los parámetros `?filter=`, que dependen del sitemap (T16), no del trailing slash.
-
-No se declara cumplido al 80%; queda registrado como pendiente.
+Spot check en producción: `/blog/`, `/tienda/`, `/en/blog/`, `/tienda/rape/tsunu/` — cada uno aparece una vez y coincide con su canonical.
 
 ---
 
-## Pendiente
+## REQ-4 — jerarquía de headings
 
-- **T14-T15**: 19 páginas con salto de heading
-- **T16**: sitemap lista `/es/...` en vez de las URLs canónicas (81 de 83)
+`7630a8f` (PR #78, `ProductCard`) + `6f97506` (PR #79, `QuickReferenceTable`).
+
+El salto venía de **dos** componentes, no de uno. Verificado en vivo:
+
+```
+/tienda/        h1 h2 ×10 h3 ×10 h2 ×5   → sin saltos
+/tienda/rape/   h1 h2 ×9                  → sin saltos
+/en/tienda/     h1 h2 ×12 h3 ×10 h2 ×5    → sin saltos
+```
+
+`heading-order-skip`: **19 → 0**.
+
+---
+
+## Suite
+
+- `vitest run` → **100/100**, 12 archivos, ejecutado antes de cada commit
+- `npm run build` → OK en cada unidad de trabajo
+- Verificación de preview con el bypass de automatización del proyecto

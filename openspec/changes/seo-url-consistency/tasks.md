@@ -1,6 +1,6 @@
 # Tasks: SEO URL Consistency
 
-## Estado
+## Estado: 16 de 16 completadas ✅
 
 | # | Tarea | REQ | Estado | Commit |
 |---|---|---|---|---|
@@ -17,14 +17,13 @@
 | T11 | Verificar que archivos estáticos no redirigen | REQ-3 | ✅ | — |
 | T12 | Verificar `targets.production.id` = último deploy después del merge | REQ-3 | ✅ | `391b131` |
 | T13 | Verificar producción post-deploy | REQ-3 | ✅ | `391b131` |
-| T14 | Localizar las 19 páginas con salto de heading | REQ-4 | ⏳ | — |
-| T15 | Corregir jerarquía en los componentes afectados | REQ-4 | ⏳ | — |
+| T14 | Localizar las páginas con salto de heading (17 URLs, 2 plantillas) | REQ-4 | ✅ | — |
+| T15 | Corregir jerarquía (`ProductCard` h3→h2, `QuickReferenceTable` h3→h2) | REQ-4 | ✅ | `7630a8f`, `6f97506` |
+| T16 | Sitemap con URLs canónicas (`serialize` quita el prefijo `/es/`) | REQ-3 | ✅ | `1056a2d` |
 
 ## Desviaciones del diseño
 
 - **T5**: no se extrajo `ProductDetail.astro`. La ruta root es un wrapper de ~15 líneas que renderiza la página `[locale]` existente. El build confirma que funciona: Astro resuelve `Astro.params.product` y `Astro.currentLocale` (fallback `'es'`) desde el contexto de la ruta root. Evita mover 459 líneas.
-- La causa real del conflicto no era la prioridad de rutas de Astro sino que los **redirects de `astro.config.mjs`** se registran como rutas con prioridad superior. Quitarlos fue condición necesaria.
-
-## Nuevo hallazgo (no estaba en el spec)
-
-- **T16** — ⏳ El sitemap lista 81 de 83 URLs con prefijo `/es/`, pero los canonical apuntan a la raíz. `@astrojs/sitemap` genera entradas desde los archivos prerenderizados, y las versiones `/es/` son las que existen en disco mientras las root son SSR. Debe resolverse con un `serialize` que quite el prefijo del locale por defecto.
+- La causa real del conflicto de rutas no era la prioridad de Astro sino que los **redirects de `astro.config.mjs`** se registran como rutas con prioridad superior. Quitarlos fue condición necesaria.
+- **T14** reveló que el salto venía de **dos** componentes, no de uno: `ProductCard` y `QuickReferenceTable`. Se corrigieron por separado.
+- **T16** no estaba en el spec original: se descubrió al verificar T13.
