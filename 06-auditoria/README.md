@@ -10,7 +10,7 @@ Auditoría total del sitio. Plan por fases y entregables.
 | [`03-geo-llm.md`](./03-geo-llm.md) | Fase 3 — GEO / visibilidad en LLMs | ✅ (prompts + estimación; corrida pendiente) |
 | `04-cro.md` | Fase 4 — Conversión | ⏳ pendiente |
 | [`05-marca.md`](./05-marca.md) | Fase 5 — Marca y propuesta de valor | ✅ |
-| `06-copy.md` | Fase 6 — Copy | ⏳ pendiente |
+| [`06-copy-backlog.md`](./06-copy-backlog.md) | Fase 6 — Backlog de copy (hallazgos previos) | ✅ hallazgos · ⏳ ejecución |
 
 ## Datos de referencia
 
