@@ -1,0 +1,19 @@
+---
+/**
+ * Product detail — root (default locale) route.
+ *
+ * Renders the shared product page for Spanish, so /tienda/rape/<slug> serves 200
+ * instead of redirecting to /es/. The [locale] route keeps handling en/pt.
+ *
+ * The imported page reads Astro.params.product from this route and falls back to
+ * 'es' for Astro.currentLocale, since the root path carries no locale segment.
+ */
+import ProductPage from '@/pages/[locale]/tienda/rape/[product].astro';
+import { products } from '@/data/products';
+
+export async function getStaticPaths() {
+  return products.map((product) => ({ params: { product: product.slug } }));
+}
+---
+
+<ProductPage />

@@ -56,10 +56,17 @@ const restPath = localeMatch ? (localeMatch[2] || '/') : (pathname || '/');
 // Routes that break that convention (product pages) pass canonicalOverride or
 // pathByLocale. pathByLocale wins and also feeds hreflang, so canonical and
 // hreflang can never point at different URLs.
-const canonicalPath =
+//
+// trailingSlash is 'always', so every emitted URL carries a trailing slash: the
+// canonical must match the served URL, and the sitemap already emits slashes.
+const withTrailingSlash = (path: string) =>
+  path.endsWith('/') ? path : `${path}/`;
+
+const canonicalPath = withTrailingSlash(
   pathByLocale?.[locale] ??
   canonicalOverride ??
-  (matchedLocale === 'es' ? restPath : Astro.url.pathname);
+  (matchedLocale === 'es' ? restPath : Astro.url.pathname)
+);
 const canonicalUrl = new URL(canonicalPath, 'https://www.octavofuego.com').href;
 
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, 'https://www.octavofuego.com').href;
@@ -108,10 +115,10 @@ const { gtmId } = measurementConfig;
     <!-- Hreflang Tags (language-only: es, en, pt) -->
     {
       hreflangLocales.map(({ tag, urlPrefix }) => (
-        <link rel="alternate" hreflang={tag} href={`https://www.octavofuego.com${pathByLocale?.[tag] ?? `${urlPrefix}${restPath}`}`} />
+        <link rel="alternate" hreflang={tag} href={`https://www.octavofuego.com${withTrailingSlash(pathByLocale?.[tag] ?? `${urlPrefix}${restPath}`)}`} />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={`https://www.octavofuego.com${pathByLocale?.es ?? restPath}`} />
+    <link rel="alternate" hreflang="x-default" href={`https://www.octavofuego.com${withTrailingSlash(pathByLocale?.es ?? restPath)}`} />
     
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
