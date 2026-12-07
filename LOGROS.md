@@ -1443,6 +1443,26 @@ Se aplicó `trailingSlash: 'always'` + canonical normalizado. El audit bajó de 
 
 **Revertido en producción** (`a5901ea`) y también en `develop` (`1cbd43b`) para que un merge futuro no lo re-aplique.
 
+### ✅ Fix aplicado — una sola forma de URL (PR #76, `391b131`)
+
+`prefixDefaultLocale: false` no genera rutas root para `[locale]`, y los redirects explícitos `/tienda/rape/<slug> → /es/...` se registran **con prioridad superior a cualquier ruta**, así que ninguna ruta root podía servir el producto.
+
+- `src/pages/tienda/rape/[product].astro`: wrapper SSG que renderiza la página `[locale]` existente para el locale por defecto (~15 líneas en vez de mover 459)
+- Se eliminan los 5 redirects a `/es/`
+- `trailingSlash: 'always'` → el adapter emite una sola regla 308 (`/x → /x/`); los archivos con extensión quedan exentos
+- `Layout`: canonical y hreflang con barra final, alineados con la URL servida y con el sitemap
+
+**Verificado primero en preview** (bypass de automatización), después en producción. `targets.production.id` coincidió con el último deploy: sin pinning.
+
+| Issue (auditoría, 226 páginas) | Antes | Después |
+|---|---|---|
+| `canonicalized-page` | 102 | 39 |
+| `orphan-page` | 78 | 12 |
+| `broken-page` | 0 | **0** |
+| **Total** | **348** | **189** |
+
+‑159 issues (‑46%). El criterio del spec pedía ‐80% en canonical+orphan; se logró ‐72%. La diferencia son las URLs `/es/...` del sitemap — ver `PENDIENTES.md`.
+
 ### 📚 Lección
 
 Antes de cambiar la estructura de URLs hay que verificar **todas las rutas dinámicas**, no solo las estáticas. El audit fue el que lo detectó, no los tests: 100/100 pasaban y el build pasaba, porque el 404 solo aparece en runtime con la ruta slasheada. Un test de redirects por ruta dinámica lo habría atrapado.
