@@ -5,7 +5,7 @@
 import { products } from '@/data/products';
 import { useTranslations, type Locale } from '@/i18n';
 
-const BASE_URL = 'https://octavofuego.com';
+const BASE_URL = 'https://www.octavofuego.com';
 
 function prefix(locale: Locale): string {
   return locale === 'es' ? '' : `/${locale}`;

@@ -34,8 +34,8 @@ describe('llms.txt', () => {
 
       it('has correct URL prefix for the locale', () => {
         const expectedPrefix = locale === 'es'
-          ? 'https://octavofuego.com/tienda'
-          : `https://octavofuego.com/${locale}/tienda`;
+          ? 'https://www.octavofuego.com/tienda'
+          : `https://www.octavofuego.com/${locale}/tienda`;
         expect(output).toContain(expectedPrefix);
       });
     });

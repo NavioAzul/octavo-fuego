@@ -12,7 +12,7 @@ const locale_ = (Astro.currentLocale || 'es') as Locale;
 
 const title = 'Nosotros — Octavo Fuego';
 const description = 'Conoce la historia, misión y comunidades aliadas de Octavo Fuego. Rapé do Acre de origen amazónico.';
-const canonicalUrl = `https://octavofuego.com${Astro.url.pathname}`;
+const canonicalUrl = `https://www.octavofuego.com${Astro.url.pathname}`;
 
 const aboutSchema = {
   '@context': 'https://schema.org',
@@ -23,10 +23,10 @@ const aboutSchema = {
   description,
   mainEntity: {
     '@type': 'Organization',
-    '@id': 'https://octavofuego.com/#organization',
+    '@id': 'https://www.octavofuego.com/#organization',
     name: 'Octavo Fuego',
     alternateName: 'Octavo Fuego — Rapé do Acre',
-    url: 'https://octavofuego.com',
+    url: 'https://www.octavofuego.com',
     foundingDate: '2026',
     sameAs: [
       'https://www.instagram.com/octavofuego',

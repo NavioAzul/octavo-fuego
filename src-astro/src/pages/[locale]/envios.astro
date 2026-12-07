@@ -161,7 +161,7 @@ const content: Record<Locale, PageContent> = {
 };
 
 const page = content[locale_] ?? content.es;
-const canonicalUrl = `https://octavofuego.com${Astro.url.pathname}`;
+const canonicalUrl = `https://www.octavofuego.com${Astro.url.pathname}`;
 
 const webpageSchema = {
   '@context': 'https://schema.org',
@@ -172,10 +172,10 @@ const webpageSchema = {
   description: page.description,
   dateModified: '2026-08-04',
   isPartOf: {
-    '@id': 'https://octavofuego.com/#website',
+    '@id': 'https://www.octavofuego.com/#website',
   },
   about: {
-    '@id': 'https://octavofuego.com/#organization',
+    '@id': 'https://www.octavofuego.com/#organization',
   },
 };
 ---
