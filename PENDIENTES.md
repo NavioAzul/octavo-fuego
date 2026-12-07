@@ -300,3 +300,42 @@
 - [ ] **Plan Hobby → Pro**: el team `navio-azul` está en Hobby. Un sitio comercial en Hobby viola los ToS de Vercel
 - [ ] Revisar `BOLD_*`: las cargadas son **sandbox**. Si se activa Bold, reemplazar por credenciales de producción (el provider sigue en `mock`, así que hoy son inertes)
 - [ ] `PUBLIC_GA4_ID` / `PUBLIC_GTM_ID` / `PUBLIC_META_PIXEL_ID` / `PUBLIC_TIKTOK_PIXEL_ID`: nunca estuvieron en el proyecto viejo. El código las soporta env-gated, pero no hay IDs reales
+
+---
+
+## 🔍 SEO — Pendientes de la auditoría OpenSEO (Diciembre 6, 2026)
+
+> Proyecto OpenSEO: `94cea301-1688-4788-9fb9-2d6f8df094ae` · https://app.openseo.so/p/94cea301-1688-4788-9fb9-2d6f8df094ae
+> Línea base: 353 issues en 188 páginas (audit #2, con Lighthouse).
+
+### 🔴 Bug preexistente — canonical de producto apunta a un 404
+
+- [ ] **`/tienda/rape/<slug>/` devuelve 404, pero es el canonical que declaran los productos**
+  - La ruta root `src/pages/tienda/rape/[product].astro` fue **eliminada** en `0cbcae5` (PR #49, "remove duplicate route file")
+  - Desde entonces: `/tienda/rape/tsunu` → **301** → `/es/tienda/rape/tsunu` (200), pero el canonical de esa página dice `/tienda/rape/tsunu/`, que da **404**
+  - Google recibe un canonical a una página inexistente → riesgo de desindexación de los 5 productos
+  - Afecta a: tsunu, parika, pixuri, cumaru-de-cheiro, vena-de-paje
+  - **NO lo causó la migración a NavioAzul** — viene de PR #49
+  - Opciones: (a) restaurar la ruta root conviviendo con `[locale]` sin conflicto de rutas, o (b) que el canonical de producto use la URL real (`/es/...`)
+  - Ojo: (b) rompe la convención del sitio (el locale default no lleva prefijo en el resto de las páginas)
+
+### 🟠 Trailing slashes — reintentar con las rutas dinámicas cubiertas
+
+- [ ] Volver a `trailingSlash: 'always'` **solo después** de resolver el bug de producto
+  - Se aplicó en PR #73 y se revirtió (`a5901ea` en main, `1cbd43b` en develop) porque los 5 productos pasaron a 404
+  - Beneficio medido: 353 → 185 issues (‑107 canonicalized, ‑66 orphan)
+  - Antes de reintentar: test de redirects por cada ruta dinámica, no solo las estáticas
+
+### 🟡 Contenido — títulos y descripciones duplicados entre locales
+
+- [ ] **34 `duplicate-title`** — `/blog`, `/en/blog/` y `/pt/blog/` comparten el mismo `<title>`
+- [ ] **27 `duplicate-meta-description`** — ídem
+  - Es el mismo contenido en 3 idiomas con el mismo título. Si el contenido **está** traducido, el título debería estarlo también
+  - `hreflang` está bien puesto, así que Google no lo trata como duplicado puro, pero pierde la señal de unicidad
+
+### 🟡 Contenido — longitud
+
+- [ ] **27 títulos demasiado largos** (se truncan en SERP)
+- [ ] **24 meta descriptions demasiado largas**
+- [ ] **17 saltos en jerarquía de headings** (`h2` → `h4`)
+- [ ] **12 orphan pages** restantes (sin links internos)
