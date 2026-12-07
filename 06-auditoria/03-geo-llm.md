@@ -67,12 +67,29 @@ Claude queda fuera de la configuración. No es una limitación de OpenSEO sino d
 
 ## Qué falta para correrlo
 
-1. Decidir el **presupuesto**: corrida única (~$1.14) o schedule semanal (~$3.60/mes)
-2. Guardar el tracker con los 15 prompts y los 5 motores
-3. Correr la primera medición
+1. ~~Decidir el presupuesto~~ → **decidido: corrida única**
+2. ~~Guardar el tracker~~ → **✅ guardado**: 15 prompts, 3 tópicos, 5 motores, Colombia, `es`
+3. ~~Correr la primera medición~~ → **❌ bloqueado: sin créditos**
 4. Leer resultados: `get_ai_visibility_results`, `get_ai_visibility_sources`, `get_ai_visibility_answer`
 
-El tracker está en `configured: false`, así que no hay consumo hasta que se confirme.
+### Estado real del tracker (Dic 7, 2026)
+
+```
+id:              b6fb2808-15c1-4b64-b0cf-95e155b4691c
+configured:      true
+enabled:         false          ← pausado a propósito
+prompts:         15
+topics:          3
+engines:         5 (chatgpt, gemini, google_ai_overview, google_ai_mode, perplexity)
+location:        2170 (Colombia) · es
+lastSkipReason:  INSUFFICIENT_CREDITS
+```
+
+**El one-off falló con `Not enough credits`.** La organización de OpenSEO no tiene saldo para la corrida (~1.140 créditos / $1.14). Se reintenta en `https://app.openseo.so/billing`.
+
+**Se pausó el schedule semanal.** Al guardar el tracker, OpenSEO lo activó con cadencia semanal (`nextCheckAt: 2026-12-15`). Como no hay créditos, ese check habría fallado igual — y si los hubiera, habría empezado a cobrar $3.60/mes sin aprobación explícita para lo recurrente. Queda en `enabled: false` hasta que se decida.
+
+Cuando haya saldo, basta con `run_ai_visibility_check` (one-off, ~$1.14). El schedule se activa aparte, y solo si el resultado de la primera corrida lo justifica.
 
 ---
 
