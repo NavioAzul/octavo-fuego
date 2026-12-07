@@ -303,6 +303,37 @@
 
 ---
 
+## 🔍 Auditoría total — estado de fases
+
+> Plan completo en `06-auditoria/00-plan.md`. Retomar por acá.
+
+| Fase | Estado | Entregable |
+|---|---|---|
+| 0 Línea base | ✅ | — |
+| 1 Técnico | ✅ | `06-auditoria/01-tecnico.md` |
+| 2 Competencia | ⏳ | `02-competencia.md` (requiere créditos + seeds) |
+| 3 GEO / LLMs | ⏳ | `03-geo-llm.md` (requiere créditos) |
+| 4 CRO | ⏳ | `04-cro.md` |
+| 5 Marca y UVP | ✅ | `06-auditoria/05-marca.md` |
+| 6 Copy | ⏳ | `06-copy.md` — depende de 5 validada |
+
+### 🔴 Datos que faltan para validar la persona (Fase 5)
+
+La persona "El Practicante con Criterio" tiene confianza **Media**: se derivó de documentos internos, no de clientes. Para subirla a Alta hacen falta:
+
+- [ ] ¿Quién compra hoy? Edad, ciudad y canal de llegada, de pedidos reales
+- [ ] ¿Cuál es la objeción textual que más se escucha por WhatsApp?
+- [ ] ¿Contra quién compara el cliente, en sus palabras?
+- [ ] Ticket promedio y frecuencia de recompra
+
+### 🟡 UVP propuesta — sin validar
+
+> Rapé del Acre, directo y con el precio por gramo a la vista. Trazabilidad real, sin aduana y sin letra chica.
+
+Reemplaza a "Medicina ancestral para el alma moderna", que no diferencia (lo puede decir cualquier competidor). **Marcada como hipótesis** hasta tener los datos de arriba.
+
+---
+
 ## 🔍 SEO — Pendientes de la auditoría OpenSEO (Diciembre 6, 2026)
 
 > Proyecto OpenSEO: `94cea301-1688-4788-9fb9-2d6f8df094ae` · https://app.openseo.so/p/94cea301-1688-4788-9fb9-2d6f8df094ae

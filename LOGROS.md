@@ -1407,6 +1407,18 @@ Un cambio de algoritmo de hashing **sin migración de datos** es un fallo silenc
 
 ---
 
+## 🧭 Auditoría Fase 5 — Marca y propuesta de valor (Diciembre 7, 2026)
+
+`06-auditoria/05-marca.md` — 250 líneas, derivadas de `01-estrategia/`, precios reales y copy en producción. **Sin entrevistas a clientes**: confianza Media, declarada.
+
+- Persona "El Practicante con Criterio": 28-45, Bogotá/Medellín/Cali, NSE medio-alto, objeción central *"¿cómo sé que es puro?"*
+- **UVP actual = "Medicina ancestral para el alma moderna"**: no diferencia, cualquier competidor la puede decir
+- **UVP propuesta**: *"Rapé del Acre, directo y con el precio por gramo a la vista"* — ataca la objeción, el criterio de precio y la ventaja logística en una línea
+- Lean canvas completo · arquitectura de mensajes · 4 preguntas abiertas para validar
+- Diagnóstico de competencia: el competidor real no es Plaza Vegana, es **volver al Instagram de siempre**
+
+---
+
 ## 🔍 SEO — OpenSEO + auditoría (Diciembre 6, 2026)
 
 ### 🔌 Conexión
