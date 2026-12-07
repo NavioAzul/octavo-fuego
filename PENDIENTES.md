@@ -308,16 +308,22 @@
 > Proyecto OpenSEO: `94cea301-1688-4788-9fb9-2d6f8df094ae` · https://app.openseo.so/p/94cea301-1688-4788-9fb9-2d6f8df094ae
 > Línea base: 353 issues en 188 páginas (audit #2, con Lighthouse).
 
-### 🔴 Bug preexistente — canonical de producto apunta a un 404
+### ✅ Bug preexistente RESUELTO — canonical de producto apuntaba a un 404
 
-- [ ] **`/tienda/rape/<slug>/` devuelve 404, pero es el canonical que declaran los productos**
+- [x] **`/tienda/rape/<slug>/` daba 404 y era el canonical declarado** — resuelto en PR #74 (`bab9592`, Dic 6 2026)
   - La ruta root `src/pages/tienda/rape/[product].astro` fue **eliminada** en `0cbcae5` (PR #49, "remove duplicate route file")
-  - Desde entonces: `/tienda/rape/tsunu` → **301** → `/es/tienda/rape/tsunu` (200), pero el canonical de esa página dice `/tienda/rape/tsunu/`, que da **404**
-  - Google recibe un canonical a una página inexistente → riesgo de desindexación de los 5 productos
-  - Afecta a: tsunu, parika, pixuri, cumaru-de-cheiro, vena-de-paje
-  - **NO lo causó la migración a NavioAzul** — viene de PR #49
-  - Opciones: (a) restaurar la ruta root conviviendo con `[locale]` sin conflicto de rutas, o (b) que el canonical de producto use la URL real (`/es/...`)
-  - Ojo: (b) rompe la convención del sitio (el locale default no lleva prefijo en el resto de las páginas)
+  - Desde entonces: `/tienda/rape/tsunu` → **301** → `/es/tienda/rape/tsunu` (200), pero el canonical decía `/tienda/rape/tsunu/` → **404**
+  - **NO lo causó la migración a NavioAzul** — venía de PR #49
+  - Fix: `Layout.astro` acepta `canonicalOverride`; la página de producto (y `ProductJsonLd.url`) apuntan a `/<locale>/tienda/rape/<slug>`, que es a donde apunta el redirect y devuelve 200
+  - Verificado en vivo: los 5 productos canonicalizan a URLs con **200**. Audit posterior: **0 broken-page** (eran 5)
+  - Deuda que queda: los productos ES llevan prefijo `/es/` en el canonical mientras el resto del sitio no. Correcto pero inconsistente; se resuelve restaurando la ruta root (refactor aparte)
+
+### ⚠️ Incidente operativo — producción quedó pineada a un deployment viejo
+
+- [x] Durante el intento de rollback del PR #73, Vercel **fijó el alias de producción** a `dpl_AVZPxj...` (`2bee0e4`). Los deployments posteriores se construían y quedaban `READY` con `target: production`, pero **el dominio seguía sirviendo el viejo**. Por eso el fix del PR #74 parecía no aplicarse.
+- Detectado comparando `targets.production.id` del proyecto contra el último deployment, no por los logs.
+- Resuelto con `vercel promote <url> --yes`. Ahora `targets.production.id` coincide con el último deploy.
+- **Regla para el futuro:** después de un rollback, verificar `GET /v9/projects/{id}` → `targets.production.id`. Si no coincide con el último commit, la promoción automática está desactivada.
 
 ### 🟠 Trailing slashes — reintentar con las rutas dinámicas cubiertas
 
