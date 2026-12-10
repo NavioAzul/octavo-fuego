@@ -104,3 +104,76 @@ El audit reporta `wordCount: 0` en las páginas del blog. El HTML sí tiene cont
 ## Nota sobre `humanizalo`
 
 Cuando se reescriba el copy, el skill `humanizalo` aplica: el tono actual tiene registro poético de marca y hay que quitarle los patrones de escritura de IA sin perder esa voz. Especialmente en los extractos de blog, que hoy suenan genéricos.
+
+---
+
+# Plan de contenido por volumen de búsqueda
+
+> Medido con OpenSEO `research_keywords` (Dic 2026). Créditos de la cuenta: agotados tras esta investigación.
+
+## Lista total, ordenada por volumen
+
+| # | Keyword | Vol/mes | Mercado | Intención |
+|---|---|---|---|---|
+| 1 | `o'que é rapé` | 12.100 | BR | informativa |
+| 2 | `rapé é droga` | 9.900 | BR | legal ⚠️ |
+| 3 | `rapé indigena` | 8.100 | BR | informativa |
+| 4 | `rapé faz mal` | 5.400 | BR | salud ⚠️ |
+| 5 | `rapé o que é` | 4.400 | BR | informativa |
+| 6 | `peyote` | 2.900 | CO | ⚠️ no escribir |
+| 7 | `estrés postraumático` | 2.900 | CO | ⚠️ no escribir |
+| 8 | `rapé que es` | 1.600 | CO | informativa |
+| 9 | `hapé` | 880 | US | informativa |
+| 10 | `bufo` | 880 | CO | ⚠️ no escribir |
+| 11 | `colores chakras` | 590 | CO | adyacente |
+| 12 | `chakra raiz` | 590 | CO | adyacente |
+| 13 | `rapé medicina` | 480 | CO | informativa |
+| 14 | `que es rapé` | 480 | CO | informativa |
+| 15 | `toloache` | 390 | CO | ⚠️ no escribir |
+| 16 | `rapeh` | 320 | US | informativa |
+| 17 | `rapé tabaco` | 260 | CO | informativa |
+| 18 | `sananga` | 260 | CO | informativa |
+| 19 | `que es el rapé y para que sirve` | 210 | CO | informativa |
+| 20 | `chakra garganta` | 170 | CO | adyacente |
+| 21 | `rapeh ceremony` | 110 | US | informativa |
+| 22 | `hapé near me` | 110 | US | **comercial** ⭐ |
+
+## Artículos a escribir
+
+| # | Artículo | Keywords | Volumen | Idioma |
+|---|---|---|---|---|
+| 1 | **O que é rapé** | `o'que é rapé` + `rapé o que é` | **16.500** | PT |
+| 2 | **Rapé é droga?** ⚠️ | `rapé é droga` | **9.900** | PT |
+| 3 | **Rapé indígena** | `rapé indigena` | **8.100** | PT |
+| 4 | **Rapé faz mal?** ⚠️ | `rapé faz mal` | **5.400** | PT |
+| 5 | **Qué es el rapé y para qué sirve** | `rapé que es` + `que es rapé` + `que es el rapé y para que sirve` | **2.290** | ES |
+| 6 | **Rapé y tabaco: composición** | `rapé tabaco` | 260 | ES |
+| 7 | **Sananga: qué es** | `sananga` | 260 | ES |
+
+**Cobertura: ~42.700 búsquedas/mes con 7 artículos.**
+
+## ⚠️ Advertencia de compliance
+
+Los artículos 2 y 4 de Brasil ("é droga", "faz mal") tocan **estatus legal y salud**. El repo tiene `claims-compliance.test.ts` que bloquea claims engañosos (hubo un hotfix por eso en agosto 2026). Estos dos requieren tono factual, sin prometer beneficios terapéuticos, y revisión de contenido antes de publicar.
+
+## 🔴 No escribir
+
+`peyote` (2.900), `bufo` (880), `toloache` (390), `estrés postraumático` (2.900).
+
+Sustancias psicoactivas con estatus legal delicado en Colombia. Riesgo legal, audiencia que no compra rapé, y contradice el posicionamiento de origen trazable.
+
+## 🟡 Adyacencia
+
+`colores chakras` (590), `chakra raiz` (590), `chakra garganta` (170): temas de chakras. Traerían tráfico sin intención de compra.
+
+## Lo que falta medir
+
+Los **keywords comerciales** (`comprar rapé`, `rapé preço`, `rapé onde comprar`) y la cola larga completa. Requiere recargar créditos de OpenSEO (~500).
+
+El único término con intención de compra medido es `hapé near me` con **110/mes**. Eso confirma lo de la Fase 2: **la categoría se mueve por Instagram, no por búsqueda.**
+
+## Resolución de la duda multilingüe
+
+Traducir los 7 posts de ceremonias **no tiene sentido**: no responden a ninguna demanda en ningún idioma. Lo que sí tiene sentido es **escribir en portugués lo que Brasil busca** (artículos 1-4), y en español lo que Colombia busca (5-7).
+
+Eso convierte el blog en multilingüe de verdad: mismo tema de negocio, contenido distinto por mercado según su demanda real.
