@@ -16,6 +16,7 @@ Auditoría total del sitio. Plan por fases y entregables.
 | [`09-competidores-globales.md`](./09-competidores-globales.md) | Competidores globales + mapa de precios por gramo | ✅ |
 | [`10-shamanic-supply-playbook.md`](./10-shamanic-supply-playbook.md) | Teardown operativo del competidor benchmark | ✅ |
 | [`11-keywords-competidores.md`](./11-keywords-competidores.md) | Keywords, arquitectura de contenido y catálogo comparado | ✅ |
+| [`12-analisis-competitivo.md`](./12-analisis-competitivo.md) | Análisis estructurado: matriz, mapa de posicionamiento, implicaciones | ✅ |
 
 ## Datos de referencia
 
