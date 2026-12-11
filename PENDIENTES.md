@@ -311,7 +311,11 @@
 ### 🔴 Bloqueantes de la estrategia GTM (Fase 0 legal)
 
 - [ ] **¿Alguna pasarela acepta tabaco en Colombia?** (Bold, Wompi, MercadoPago). Si ninguna, no hay checkout online posible y la venta es presencial/transferencia. Gatea toda la Fase 1.
-- [ ] **¿Cuál es el canal legal de construcción de marca?** Publicidad, promoción, patrocinio y WhatsApp Business están cerrados para tabaco. Sin resolverlo, la Fase 1 no tiene motor. Candidatos a evaluar con abogado: retail autorizado, retiros, contenido educativo sobre la planta, referidos.
+- [ ] **Verificar si WhatsApp Business prohíbe vender tabaco.** Si es así, el canal de venta actual cae y hay que migrar a otro mecanismo de pedido.
+- [x] **Canales sociales — RESUELTO**: Facebook Marketplace, Tiendas, Instagram, TikTok y grupos **no sirven** para vender ni promocionar tabaco, incluidos los kuripes. Tampoco anuncios pagos. Sin palabras en clave ni "escribe al DM". Lo único permitido en redes es escuchar. Consecuencia: **las redes no son canal de adquisición**; el crecimiento sale de recompra + mayoristas autorizados.
+- [ ] **Contenido educativo: ¿cuenta como promoción?** Los 7 artículos del plan son informativos, pero si funcionan como gancho de venta podrían ser promoción de tabaco. Revisar con abogado antes de publicar. **Los artículos de Brasil sobre "é droga" y "faz mal" quedan en pausa.**
+- [ ] **No llamarlo "medicina" ni "incienso".** En Colombia las reglas de tabaco excluyen solo lo que el INVIMA reconozca como medicamento o tecnología en salud; una tradición no otorga ese reconocimiento, y "medicina" suma un segundo problema de afirmaciones de salud.
+- [ ] **Reescribir portada y fichas de producto** con enfoque de origen (quién lo prepara, dónde, con qué), mención explícita de tabaco y nicotina, sin promesas de efectos.
 - [ ] **Estatus legal del rapé por país** (ES, PT, NL, DE, US-CA/NY) antes de cualquier plan de exportación.
 - [ ] **Anvisa**: registro de marca y estructura legal en Brasil como fabricante o importador.
 - [ ] **EE.UU. fuera** mientras no haya autorización de la FDA.

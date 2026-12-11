@@ -16,7 +16,7 @@ Se avanza de fase cuando se cumple la compuerta, no cuando llega la fecha. Los u
 ## Reglas para todas las fases
 
 - El rapé es **tabaco**. En Colombia no hay publicidad, promoción ni patrocinio.
-- Meta y Google **prohíben anunciar tabaco**. No hay adquisición paga disponible: es política de plataforma, no presupuesto.
+- **Ninguna red social sirve como canal**: Meta (Marketplace, Tiendas, grupos), Instagram y TikTok prohíben comerciar y promocionar tabaco, incluidos sus accesorios. Tampoco los anuncios pagos. Ver "Canales cerrados".
 - Venta solo a mayores de edad, con advertencias de salud en web y empaque.
 - Sin afirmaciones de salud ni recomendaciones por "intención".
 - No presentarlo como incienso ni declararlo como otra cosa en envíos o aduana.
@@ -44,9 +44,9 @@ Se avanza de fase cuando se cumple la compuerta, no cuando llega la fecha. Los u
 
 ## Fase 1 — B2C Colombia (meses 2 a 6)
 
-**Objetivo:** demostrar recompra y margen.
+**Objetivo:** demostrar recompra y margen. **No es una fase de crecimiento**: sin canal de adquisición legal, solo puede atender a quien ya conoce la marca.
 
-- Atender a quienes ya compran o buscan la marca.
+- Atender a quienes ya compran o buscan la marca (referidos, retiros, cliente previo).
 - Tienda informativa: composición, origen, lote, precio y advertencias.
 - Pago real en el checkout, **solo si** el abogado aprueba la venta en línea **y** la pasarela acepta tabaco. Si no, venta presencial autorizada.
 - Entrevistar a 10 compradores.
@@ -57,7 +57,7 @@ Se avanza de fase cuando se cumple la compuerta, no cuando llega la fecha. Los u
 | Margen de contribución por pedido | Positivo, con impuestos y envío |
 | Quiebres de stock | Ninguno en 2 meses |
 
-**Contexto de mercado:** Colombia tiene 5.310 búsquedas/mes en la categoría, casi todas informativas. El único término de compra medido es `hapé near me` con 110/mes. **No hay demanda de búsqueda esperando: hay que crearla.**
+**Contexto de mercado:** Colombia tiene 5.310 búsquedas/mes en la categoría, casi todas informativas. El único término de compra medido es `hapé near me` con 110/mes. **No hay demanda de búsqueda esperando, y no hay canal para crearla.** Esta fase mide si el negocio tiene base; no lo escala.
 
 ---
 
@@ -116,26 +116,65 @@ Y la **ventaja injusta**: relación directa con las comunidades del Acre. Trazab
 
 ---
 
-## La paradoja que hay que resolver
+## Canales cerrados — la paradoja resuelta (y una corrección)
 
-Si no hay publicidad, ni promoción, ni patrocinio, y WhatsApp Business no permite vender tabaco:
+El borrador inicial de este documento recomendaba "Instagram orgánico: el proceso, el origen, las comunidades del Acre" como motor de la Fase 1. **Eso está mal y se retira.** La regla no es solo sobre anuncios pagos.
 
-**¿Cómo se construye marca?**
+| Canal | ¿Vender o promocionar? | Por qué |
+|---|---|---|
+| Facebook Marketplace y Tiendas | **No** | Meta no permite contenido comercial para comprar, vender o intercambiar tabaco ni sus accesorios |
+| Instagram | **No** | La misma regla en funciones de comercio; el contenido pagado por marcas excluye tabaco |
+| TikTok | **No** | Prohíbe comercializar y promocionar tabaco, incluido el que no se fuma |
+| Grupos de Facebook | **No** | Mismo riesgo para la cuenta, y en Colombia sigue siendo promoción |
+| Kuri pes | **No** | Son accesorios de tabaco: caen en la misma regla |
 
-El borrador asume que existe gente "que ya compra o busca la marca". No sabemos si existe.
+**Tampoco sirven los atajos:** palabras en clave, "escribe al DM", llamarlo incienso. La norma es la misma y el costo es perder las cuentas.
 
-El competidor más cercano resuelve esto de un modo revelador: **82 de sus 91 visitas mensuales son gente que busca su nombre**. Su marca se construyó en un canal que no es Google ni ads.
+**Lo único permitido en redes: escuchar.** Leer grupos para entender dudas, precios y quejas de calidad, sin publicar ofertas ni escribir a miembros para vender.
 
-**Candidatos a evaluar con el abogado:**
+### La consecuencia estratégica
 
-| Canal | Por qué podría ser legal |
-|---|---|
-| Presencia en retail autorizado | El anaquel no es publicidad |
-| Retiros y ceremonias | Experiencia, no promoción |
-| Contenido educativo sobre la planta | Información, no promoción del producto |
-| Boca a boca estructurado | Referidos, no campaña |
+```
+Sin ads (plataforma + ley)
+Sin redes para vender (plataforma + ley)
+Sin WhatsApp Business (política de tabaco)
+Contenido educativo: riesgoso si funciona como gancho de venta
+──────────────────────────────────────────────
+Redes ≠ canal de adquisición
+```
 
-Sin resolver esto, la Fase 1 no tiene motor.
+**El crecimiento solo puede venir de dos lugares: recompra y venta directa a mayoristas autorizados.**
+
+Eso redefine las fases:
+
+- **B2C Colombia es validación y mantenimiento, no crecimiento.** Sirve para probar margen y recompra con quien ya conoce la marca. No puede escalar por adquisición.
+- **El mayorista es el único canal escalable**, porque el mecanismo de adquisición pertenece al comercio autorizado: el anaquel legal de tabaco es del retailer, no tuyo.
+
+**Esto refuerza la secuencia de este documento:** Europa antes que Colombia mayorista, y ambos antes que Brasil.
+
+### Sobre "lo presentan como medicina o incienso"
+
+Que otras tiendas lo hagan y sigan abiertas **no significa que cumplan**: puede ser que todavía no las sancionaron o que no les cerraron las cuentas.
+
+- En Colombia, las reglas de tabaco dejan por fuera lo que el **INVIMA** reconozca como medicamento o tecnología en salud. Una tradición, por sí sola, no da ese reconocimiento.
+- Llamarlo "medicina" sin ese reconocimiento suma un **segundo problema**: afirmaciones de salud.
+
+Copiar a las otras tiendas puede dar ventas rápidas. Pero el objetivo es vender al mayor en el extranjero, y ahí un importador serio, la aduana o una pasarela pueden frenar justo por eso.
+
+### El enfoque que sí sostiene el negocio
+
+- **Hablar de origen, no de efectos:** quién lo prepara, dónde, con qué ingredientes. Como información de producto, no como campaña.
+- **Decir que contiene tabaco y nicotina**, con sus riesgos a la vista.
+- **No prometer** limpieza, sanación, claridad mental ni beneficios respiratorios.
+- **Documentar los acuerdos con las comunidades**, para que "ancestral" sea comprobable.
+
+### Efecto sobre el plan de contenido (`06-copy-backlog.md`)
+
+Los 7 artículos propuestos son informativos, pero **si funcionan como gancho de venta, son promoción**. Antes de publicarlos:
+
+- [ ] Revisión del abogado sobre qué cuenta como promoción de tabaco
+- [ ] Decidir si el contenido vive en el sitio (información de producto) o no se publica
+- [ ] Los artículos de Brasil sobre "é droga" y "faz mal" quedan en pausa: son salud y legal, el terreno más riesgoso
 
 ---
 
