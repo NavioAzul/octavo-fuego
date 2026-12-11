@@ -19,6 +19,7 @@ Auditoría total del sitio. Plan por fases y entregables.
 | [`11-keywords-competidores.md`](./11-keywords-competidores.md) | Keywords, arquitectura de contenido y catálogo comparado | ✅ |
 | [`12-analisis-competitivo.md`](./12-analisis-competitivo.md) | Análisis estructurado: matriz, mapa de posicionamiento, implicaciones | ✅ |
 | [`13-playbook-aplicable.md`](./13-playbook-aplicable.md) | **Qué copiar de cada competidor y en qué orden** | ✅ |
+| [`14-inventario-contenido.md`](./14-inventario-contenido.md) | Inventario total de artículos de la categoría + huecos | ✅ |
 
 ## Datos de referencia
 
