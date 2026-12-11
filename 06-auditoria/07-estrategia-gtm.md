@@ -116,6 +116,51 @@ Y la **ventaja injusta**: relación directa con las comunidades del Acre. Trazab
 
 ---
 
+## Ruta de exportación a Europa — decisión abierta
+
+**No está decidido si se exporta desde Brasil o desde Colombia.** Se resuelve con dos cotizaciones reales, no con un razonamiento.
+
+### Lo que sí está claro
+
+El acuerdo interino **UE–Mercosur aplica provisionalmente desde el 1 de mayo de 2026** e incluye a Brasil (Reglamento OJ L 2026/184; Comisión Europea, Access2Markets). No es un acuerdo pendiente.
+
+Pero **la preferencia arancelaria depende del origen del producto, no del país desde el que se despacha**. Un rapé elaborado en Acre conserva origen brasileño aunque se envíe desde Bogotá: no califica para el acuerdo Colombia–UE.
+
+Esto **invierte** la intuición inicial de este documento (que suponía a Colombia mejor posicionada por sus tratados). Probablemente convenga **exportar a Europa desde Brasil** y **vender en Colombia desde Colombia**.
+
+### Lo que falta cotizar
+
+- [ ] Arancel real de tabaco elaborado (HS 2403) por cada ruta: Brasil→UE y Colombia→UE
+- [ ] Si el tabaco está en la lista de productos sensibles del iTA (exclusión o contingente)
+- [ ] Costo de registro y notificación de producto de tabaco en el país europeo destino
+- [ ] Logística y documentación de origen en cada ruta
+- [ ] Confirmación de un agente de aduanas
+
+**No firmar contratos plurianuales que asuman la preferencia** hasta confirmarlo: el iTA aplica en provisional mientras el Parlamento Europeo espera opinión del TJUE.
+
+---
+
+## Canal de practicantes — hipótesis, no canal validado
+
+La observación de que Ancestrina se presenta como "para quienes trabajan con medicina ancestral" **no prueba que venda por ese canal**. Es una frase de posicionamiento, no un dato de ventas.
+
+Y hay tres objeciones que la debilitan:
+
+1. Si el practicante **consume** el producto, es cliente final, no canal.
+2. Si lo **revende**, es distribuidor y necesita poder vender tabaco legalmente.
+3. Escribirle para ofrecerle rapé, o promocionarlo en un congreso, **puede contar como promoción** — el mismo problema de siempre.
+
+### Cómo probarlo sin convertirlo en apuesta
+
+- [ ] Tomar **5 compradores actuales que ya sean practicantes** (terapeutas, facilitadores, profesores de yoga)
+- [ ] Medir cuánto compran y cada cuánto durante 3 meses
+- [ ] Solo si la recompra es claramente superior al promedio, considerarlo canal principal
+- [ ] Consultar al abogado si el contacto directo con practicantes cuenta como promoción
+
+Sin esos 5 casos reales, es una hipótesis razonable, no una recomendación.
+
+---
+
 ## Canales cerrados — la paradoja resuelta (y una corrección)
 
 El borrador inicial de este documento recomendaba "Instagram orgánico: el proceso, el origen, las comunidades del Acre" como motor de la Fase 1. **Eso está mal y se retira.** La regla no es solo sobre anuncios pagos.
