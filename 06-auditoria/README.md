@@ -4,6 +4,7 @@ Auditoría total del sitio. Plan por fases y entregables.
 
 | Archivo | Fase | Estado |
 |---|---|---|
+| **[`INFORME-COMPLETO.md`](./INFORME-COMPLETO.md)** | **Informe maestro consolidado** | ✅ **PDF en `~/Downloads`** |
 | [`00-plan.md`](./00-plan.md) | Plan general — 6 fases, orden, costos, entregables | ✅ |
 | [`01-tecnico.md`](./01-tecnico.md) | Fase 1 — Auditoría técnica | ✅ |
 | [`02-competencia.md`](./02-competencia.md) | Fase 2 — Competencia y mercado | ✅ |
