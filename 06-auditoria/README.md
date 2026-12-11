@@ -15,6 +15,7 @@ Auditoría total del sitio. Plan por fases y entregables.
 | [`08-consulta-legal.md`](./08-consulta-legal.md) | Correo al abogado — preguntas que desbloquean la Fase 0 | ✅ redactado · ⏳ enviar |
 | [`09-competidores-globales.md`](./09-competidores-globales.md) | Competidores globales + mapa de precios por gramo | ✅ |
 | [`10-shamanic-supply-playbook.md`](./10-shamanic-supply-playbook.md) | Teardown operativo del competidor benchmark | ✅ |
+| [`11-keywords-competidores.md`](./11-keywords-competidores.md) | Keywords, arquitectura de contenido y catálogo comparado | ✅ |
 
 ## Datos de referencia
 
