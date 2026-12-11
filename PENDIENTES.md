@@ -306,7 +306,17 @@
 
 ## 🔍 Auditoría total — estado de fases
 
-> Plan completo en `06-auditoria/00-plan.md`. Retomar por acá.
+> Plan completo en `06-auditoria/00-plan.md`. Estrategia de negocio en `06-auditoria/07-estrategia-gtm.md`. Retomar por acá.
+
+### 🔴 Bloqueantes de la estrategia GTM (Fase 0 legal)
+
+- [ ] **¿Alguna pasarela acepta tabaco en Colombia?** (Bold, Wompi, MercadoPago). Si ninguna, no hay checkout online posible y la venta es presencial/transferencia. Gatea toda la Fase 1.
+- [ ] **¿Cuál es el canal legal de construcción de marca?** Publicidad, promoción, patrocinio y WhatsApp Business están cerrados para tabaco. Sin resolverlo, la Fase 1 no tiene motor. Candidatos a evaluar con abogado: retail autorizado, retiros, contenido educativo sobre la planta, referidos.
+- [ ] **Estatus legal del rapé por país** (ES, PT, NL, DE, US-CA/NY) antes de cualquier plan de exportación.
+- [ ] **Anvisa**: registro de marca y estructura legal en Brasil como fabricante o importador.
+- [ ] **EE.UU. fuera** mientras no haya autorización de la FDA.
+- [ ] **Reparto de beneficios por conocimiento tradicional** con las comunidades del Acre — documentarlo.
+- [ ] **Pausar Sananga** hasta aclarar riesgo y registro sanitario (son gotas oftálmicas: dispositivo médico o medicamento).
 
 | Fase | Estado | Entregable |
 |---|---|---|
