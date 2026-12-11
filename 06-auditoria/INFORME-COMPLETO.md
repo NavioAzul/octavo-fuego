@@ -669,6 +669,208 @@ Sin esos datos, la estrategia sigue siendo hipótesis razonable.
 
 ---
 
+# Anexo A — Inventario de contenido
+
+## A.1 Volumen de contenido por competidor
+
+| Competidor | Páginas | Qué es |
+|---|---|---|
+| **Queen of the Forest** | **477** | El archivo cultural más grande de la categoría |
+| Ancestrina | 298 | Terapia y bienestar, no rapé |
+| Sacred Connection | 52 | El contenido más enfocado en rapé |
+| Shamanic Supply | 32 | Guías permanentes (no blog) |
+| Plaza Vegana | 26 | Bienestar general, poco rapé |
+| Medicina Sagrada | 4 | Aprendizaje básico |
+| **Haux** | 13 | **Tema por defecto de WordPress** |
+| Flores do Astral · Yomera · Fogo Violeta | sitemap no accesible | — |
+
+### Detalle de Queen of the Forest
+
+```
+/forever-the-forest     341   ← publicación cultural propia
+/projects                25
+/rape-snuff              19
+/rapeh-guide             17
+/madrecita               14
+/medicine-music          10
+/medicine                 8
+/environmental            8
+/communities              6
+/prayers                  5
+```
+
+### Detalle de Shamanic Supply (32 guías)
+
+```
+Qué es / fundamentos
+  /pages/what-is-rapeh
+  /pages/beginners-guide-to-hape-the-shamanic-snuff-101
+  /pages/the-ancient-art-of-rapeh
+  /pages/haux-haux-meaning
+  /pages/the-history-of-shamanism
+  /pages/the-amazon-rainforest-biome
+
+Ceremonia y elección
+  /pages/rapeh-ceremony-guide
+  /pages/find-your-hape
+
+Accesorios
+  /pages/what-is-a-kuripe-pipe
+  /pages/what-is-a-tepi
+  /pages/kene-the-sacred-geometric-art-of-the-shipibo-conibo-people
+
+Monografías de plantas
+  /pages/sananga-eye-drops-benefits
+  /pages/make-your-own-fresh-sananga-eye-drops-at-home
+  /pages/kambo-benefits-guide
+  /pages/mulungu-benefits-guide
+  /pages/mugwort-artemisia-guide
+  /pages/copaiba-oil-guide
+  /pages/dragons-blood-guide
+  /pages/palo-santo-guide
+  /pages/bobinsana-the-amazons-hidden-gem
+
+Comercial
+  /pages/wholesale-rapeh-hape
+  /pages/shipping-information-for-our-valued-european-customers
+  /pages/legal-disclaimer
+```
+
+### Detalle de Sacred Connection (52 artículos, muestra)
+
+```
+/100-ways-to-blow-rape/
+/what-is-rape/
+/what-is-rape-shamanic-snuff/
+/benefits-of-rape/
+/sacred-ashes/
+/rape-tree-ash-traditions/
+/what-is-a-kuripe/
+/what-is-a-hape-ceremony/
+/is-hape-legal-in-the-us/
+/where-to-buy-rape/
+/rape-for-sale/
+/exploring-tobacco-free-hapeh/
+/rape-for-energetic-hygiene/
+/snuff-lineage-migration-trends/
+/the-katukina/  ·  /the-huni-kuin/  ·  /the_yawanawa_tribe/
+/the_kuntanawa-family-hape-snuff/  ·  /the_puyanawa_tribe/  ·  /the-apurina-tribe/
+```
+
+### Detalle de Medicina Sagrada (4 páginas)
+
+```
+/aprenda/
+/aprenda/primeiro-rape/
+/aprenda/escolher-aplicador/
+/aprenda/preparar-com-cuidado/
+```
+
+---
+
+## A.2 Blog propio — las 7 entradas
+
+| # | Slug | URL | Título | Caracteres | Archivo de contenido |
+|---|---|---|---|---|---|
+| 1 | `guia-completa-rape` | `/blog/guia-completa-rape/` | Guía Completa del Rapé do Acre: Origen, Variedades y Uso Ceremonial \| Octavo Fuego | **82** | Sí |
+| 2 | `guia-principiantes` | `/blog/guia-principiantes/` | Guía para Principiantes: Cómo Empezar con el Rapé do Acre \| Octavo Fuego | **72** | Sí |
+| 3 | `ceremonia-rape` | `/blog/ceremonia-rape/` | Cómo es una Ceremonia de Rapé: Guía de Ritual Amazónico \| Octavo Fuego | **70** | Sí |
+| 4 | `guia-rape-principiantes` | `/blog/guia-rape-principiantes/` | Guía Completa del Rapé para Principiantes \| Octavo Fuego | 55 | **NO** |
+| 5 | `ceremonia-rape-amazonia` | `/blog/ceremonia-rape-amazonia/` | Cómo preparar una Ceremonia de Rapé \| Octavo Fuego | 50 | **NO** |
+| 6 | `historia-sananga` | `/blog/historia-sananga/` | La Historia milenaria de la Sananga \| Octavo Fuego | 47 | Sí |
+| 7 | `beneficios-spiritus` | `/blog/beneficios-spiritus/` | Beneficios Espirituales del Rapé \| Octavo Fuego | 46 | Sí |
+
+### Los dos bugs
+
+**1. Dos entradas no tienen archivo de contenido y devuelven 200:**
+
+```
+/blog/guia-rape-principiantes/   → 200, sin archivo .md
+/blog/ceremonia-rape-amazonia/   → 200, sin archivo .md
+```
+
+El `getStaticPaths` hardcodea siete slugs, pero en `content/blog/` hay cinco archivos. Son dos páginas vacías indexadas.
+
+**2. Los cinco posts con contenido están en `draft: true` y se publican igual.** El flag es decorativo: el blog no lo lee.
+
+### Taxonomía actual
+
+Solo tres categorías para cinco posts:
+
+```
+ancestral  ×3
+cultura    ×1
+salud      ×1
+```
+
+Y los tags existentes mezclan idioma, producto y claim: `"rapé"`, `"beneficios espirituales"`, `"limpieza energética"`, `"conexión espiritual"`, `"dosis rapé"`.
+
+---
+
+## A.3 El archivo cultural ya diseñado en el repositorio
+
+**"Sagrada Ciencia"** — libro-arte de edición limitada, nunca producido. Ocho capítulos:
+
+```
+1. Historia del Tabaco — origen amazónico, propagación, usos ceremoniales
+2. Mitos y Leyendas — historias de los pueblos que guardan el tabaco
+3. Botánica Sagrada — mapacho, la ceniza, plantas compañeras
+4. Alquimia del Rapé — procesos, proporciones, curado
+5. Uso Ceremonial — protocolos, intenciones, espacios
+6. El Tabaco y la Comunicación — cómo abre canales de diálogo
+7. Fotografía Editorial — proceso y selva
+8. Profecía del Octavo Fuego — el mito fundacional de la marca
+```
+
+Formato: tapa dura, couché mate, B&W y color tabaco, edición numerada. Precio $85.000 COP, gratis con compras superiores a $200.000. Margen 65%.
+
+**Tres ebooks gratuitos**, también planificados y nunca escritos:
+
+```
+"Tu Primer Soplo: Guía de Uso del Rapé"
+"Historia del Tabaco: De la Selva al Corazón"
+"El Tabaco y la Comunidad: Medicina para Compartir"
+```
+
+**"Consejos o Pajé"** — sección de blog que cura videos de YouTube de chamanes, taitas y antropólogos. Diseñada en junio de 2026, nunca ejecutada. Estructura prevista: video embebido, resumen editorial curado, blockquote y CTA al catálogo.
+
+### El mismo contenido en cuatro soportes
+
+| Formato | Cuál es | Estado |
+|---|---|---|
+| Libro | Sagrada Ciencia, 8 capítulos | Planificado |
+| Ebooks | 3 guías PDF | Planificados |
+| Video | Consejos o Pajé | Planificado |
+| Blog | 7 entradas (2 vacías) | A medias |
+
+El índice ya existe. Falta escribirlo una vez y publicarlo en los formatos que correspondan.
+
+### Aviso legal sobre el archivo
+
+| Capítulo o pieza | Riesgo |
+|---|---|
+| **5. Uso Ceremonial** — protocolos, intenciones | Instrucciones de consumo = promoción |
+| **4. Alquimia** — procesos, proporciones | Puede leerse como guía de consumo |
+| **"Tu Primer Soplo"** — técnica de aplicación y contraindicaciones | Lo más expuesto del proyecto editorial |
+
+El archivo cultural es defendible si habla de historia y cultura. Se vuelve promoción cuando enseña a consumir.
+
+---
+
+## A.4 Los cinco artículos que nadie escribió en español para Colombia
+
+| # | Artículo | Por qué |
+|---|---|---|
+| 1 | Qué es el rapé y para qué sirve | 2.290 búsquedas/mes en Colombia |
+| 2 | Dónde comprar rapé en Colombia | Intención comercial sin dueño |
+| 3 | Es legal el rapé en Colombia | La pregunta que define la viabilidad |
+| 4 | Kuripe y tepi: cómo se aplica | Tráfico de accesorio propio |
+| 5 | Cenizas y tabaco: cómo se compone | Autoridad técnica, cola larga |
+
+Ninguno existe en español para Colombia. Queen of the Forest y Sacred Connection los tienen para Estados Unidos.
+
+---
+
 # Anexo: documentos del repositorio
 
 Toda la investigación está desglosada en `06-auditoria/`:
