@@ -13,6 +13,7 @@ Auditoría total del sitio. Plan por fases y entregables.
 | [`06-copy-backlog.md`](./06-copy-backlog.md) | Fase 6 — Backlog de copy + plan de contenido por volumen | ✅ hallazgos · ⏳ ejecución |
 | [`07-estrategia-gtm.md`](./07-estrategia-gtm.md) | Estrategia GTM — Colombia → Europa → Brasil | ✅ |
 | [`08-consulta-legal.md`](./08-consulta-legal.md) | Correo al abogado — preguntas que desbloquean la Fase 0 | ✅ redactado · ⏳ enviar |
+| [`09-competidores-globales.md`](./09-competidores-globales.md) | Competidores globales + mapa de precios por gramo | ✅ |
 
 ## Datos de referencia
 
